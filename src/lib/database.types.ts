@@ -119,21 +119,27 @@ export type Database = {
           created_at: string | null
           domain: string | null
           id: string
+          is_public: boolean | null
           name: string | null
+          share_token: string | null
           user_id: string | null
         }
         Insert: {
           created_at?: string | null
           domain?: string | null
           id?: string
+          is_public?: boolean | null
           name?: string | null
+          share_token?: string | null
           user_id?: string | null
         }
         Update: {
           created_at?: string | null
           domain?: string | null
           id?: string
+          is_public?: boolean | null
           name?: string | null
+          share_token?: string | null
           user_id?: string | null
         }
         Relationships: []

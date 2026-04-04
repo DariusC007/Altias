@@ -7,7 +7,7 @@
 1. ~~Custom events + goals (biggest product leap)~~ ✓
 2. ~~Browser / OS / device breakdown (low effort, fills an obvious gap)~~ ✓
 3. ~~UTM parameter tracking (zero snippet changes needed)~~ ✓
-4. Public shareable dashboards (viral loop)
+4. ~~Public shareable dashboards (viral loop)~~ ✓
 5. Email reports (retention driver)
 6. Real-time view (engagement)
 7. Session duration & time-on-page
@@ -28,7 +28,7 @@
 - [x] **UTM Parameter Tracking** — Parse `utm_source`, `utm_medium`, `utm_campaign` from the tracked URL in `/api/track`. Store them on the `pageviews` row and add a "Campaigns" tab. No changes to the embedded snippet.
 - [ ] **Real-time View** — New page `/dashboard/[siteId]/realtime` polling every 5s. Query `pageviews` where `timestamp > now() - interval '5 minutes'`. Show active visitor count and live pages.
 - [ ] **Email Reports** — Weekly digest (pageviews, top pages, best source vs previous week) via Resend. Strong retention driver.
-- [ ] **Public Shareable Dashboards** — Add `is_public` + `share_token` to `sites`. New public route `/share/[token]` rendering a read-only dashboard. Viral loop for agencies and indie hackers.
+- [x] **Public Shareable Dashboards** — Add `is_public` + `share_token` to `sites`. New public route `/share/[token]` rendering a read-only dashboard. Viral loop for agencies and indie hackers.
 
 ---
 

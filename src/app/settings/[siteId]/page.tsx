@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import CopyButton from '@/components/CopyButton'
 import DeleteSiteButton from '@/components/DeleteSiteButton'
+import ShareToggle from '@/components/ShareToggle'
 
 export default async function SettingsPage({ params }: { params: { siteId: string } }) {
   const supabase = createClient()
@@ -13,6 +14,7 @@ export default async function SettingsPage({ params }: { params: { siteId: strin
   }
 
   const snippet = `<script defer data-site="${site.id}" src="${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/track.js"></script>`
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
 
   return (
     <main className="max-w-4xl mx-auto px-4 py-12">
@@ -33,6 +35,16 @@ export default async function SettingsPage({ params }: { params: { siteId: strin
           </pre>
           <CopyButton text={snippet} />
         </div>
+      </div>
+
+      <div className="bg-card p-8 rounded-2xl border border-border shadow-sm mb-8">
+        <h2 className="text-xl font-semibold mb-6">Public Dashboard</h2>
+        <ShareToggle
+          siteId={site.id}
+          initialIsPublic={site.is_public ?? false}
+          shareToken={site.share_token}
+          appUrl={appUrl}
+        />
       </div>
 
       <div className="bg-card p-8 rounded-2xl border border-border shadow-sm mb-8">
