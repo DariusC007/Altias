@@ -61,7 +61,7 @@ export default async function SitePage({
   if (!site) redirect('/dashboard')
 
   // All RPC calls in parallel
-  const [{ data: statsRaw }, { data: chartRaw }, { data: eventsRaw }, { data: deviceRaw }] = await Promise.all([
+  const [{ data: statsRaw }, { data: chartRaw }, { data: eventsRaw }, { data: deviceRaw }, { data: utmRaw }] = await Promise.all([
     supabase.rpc('get_site_stats', { p_site_id: params.siteId, p_from: from }),
     supabase.rpc('get_site_chart_data', {
       p_site_id: params.siteId,
@@ -70,11 +70,13 @@ export default async function SitePage({
     }),
     supabase.rpc('get_site_events', { p_site_id: params.siteId, p_from: from }),
     supabase.rpc('get_site_device_stats', { p_site_id: params.siteId, p_from: from }),
+    supabase.rpc('get_site_utm_stats', { p_site_id: params.siteId, p_from: from }),
   ])
 
   const s = (statsRaw as any) ?? {}
   const e = (eventsRaw as any) ?? {}
   const dv = (deviceRaw as any) ?? {}
+  const ut = (utmRaw as any) ?? {}
 
   // Fill chart with zeros then overlay real data
   const chartMap = buildChartSkeleton(range)
@@ -103,6 +105,13 @@ export default async function SitePage({
       browsers: dv.browsers      ?? [],
       os:       dv.os_breakdown  ?? [],
       devices:  dv.devices       ?? [],
+    },
+    utm: {
+      hasData:      ut.has_data         ?? false,
+      sources:      ut.sources          ?? [],
+      mediums:      ut.mediums          ?? [],
+      campaigns:    ut.campaigns        ?? [],
+      topRows:      ut.top_campaign_rows ?? [],
     },
   }
 

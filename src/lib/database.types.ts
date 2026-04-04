@@ -61,6 +61,11 @@ export type Database = {
           site_id: string | null
           timestamp: string | null
           url: string | null
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
           visitor_hash: string | null
         }
         Insert: {
@@ -74,6 +79,11 @@ export type Database = {
           site_id?: string | null
           timestamp?: string | null
           url?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           visitor_hash?: string | null
         }
         Update: {
@@ -87,6 +97,11 @@ export type Database = {
           site_id?: string | null
           timestamp?: string | null
           url?: string | null
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
           visitor_hash?: string | null
         }
         Relationships: [
@@ -129,6 +144,10 @@ export type Database = {
     }
     Functions: {
       get_site_device_stats: {
+        Args: { p_site_id: string; p_from: string }
+        Returns: Json
+      }
+      get_site_utm_stats: {
         Args: { p_site_id: string; p_from: string }
         Returns: Json
       }

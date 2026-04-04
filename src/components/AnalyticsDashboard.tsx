@@ -46,6 +46,95 @@ function formatTimeAgo(iso: string): string {
   return `${Math.floor(hours / 24)}d ago`
 }
 
+function StatTable({ title, rows, color }: { title: string; rows: { name: string; count: number }[]; color: string }) {
+  const max = rows.length > 0 ? rows[0].count : 1
+  return (
+    <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
+      <h3 className="text-xl font-bold mb-6">{title}</h3>
+      <div className="space-y-4">
+        {rows.length === 0 ? (
+          <p className="text-muted-foreground text-sm py-10 text-center">No data yet.</p>
+        ) : (
+          rows.map((row) => (
+            <div key={row.name} className="flex items-center justify-between">
+              <p className="text-sm font-medium truncate flex-1 mr-4">{row.name}</p>
+              <div className="flex items-center gap-3 shrink-0">
+                <div className="h-1.5 w-16 bg-input rounded-full overflow-hidden">
+                  <div className={`h-full rounded-full ${color}`} style={{ width: `${(row.count / max) * 100}%` }} />
+                </div>
+                <span className="text-sm font-bold w-8 text-right">{row.count}</span>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  )
+}
+
+function CampaignsView({ utm }: { utm: any }) {
+  const { hasData, sources, mediums, campaigns, topRows } = utm
+
+  if (!hasData) {
+    return (
+      <div className="bg-card rounded-3xl border border-border/30 shadow-sm p-16 flex flex-col items-center justify-center gap-4">
+        <div className="w-14 h-14 rounded-2xl bg-amber-500/10 flex items-center justify-center">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgb(245,158,11)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+        </div>
+        <div className="text-center">
+          <p className="font-semibold text-base mb-1">No campaign data yet</p>
+          <p className="text-muted-foreground text-sm max-w-sm">
+            Add UTM parameters to your links to track campaigns. Example:
+          </p>
+          <code className="mt-2 inline-block bg-input px-3 py-2 rounded-xl text-xs font-mono text-left">
+            {'?utm_source=twitter&utm_medium=social&utm_campaign=launch'}
+          </code>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-8">
+      {/* Top 3 breakdown tables */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <StatTable title="Sources" rows={sources} color="bg-primary" />
+        <StatTable title="Mediums" rows={mediums} color="bg-amber-500" />
+        <StatTable title="Campaigns" rows={campaigns} color="bg-emerald-500" />
+      </div>
+
+      {/* Full campaign table */}
+      <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
+        <h3 className="text-xl font-bold mb-6">All Campaigns</h3>
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-border/30">
+                <th className="text-left pb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Source</th>
+                <th className="text-left pb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Medium</th>
+                <th className="text-left pb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Campaign</th>
+                <th className="text-right pb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">Visits</th>
+              </tr>
+            </thead>
+            <tbody>
+              {topRows.map((row: any, i: number) => (
+                <tr key={i} className="border-b border-border/10 last:border-0">
+                  <td className="py-3 font-medium">{row.source}</td>
+                  <td className="py-3 text-muted-foreground">{row.medium}</td>
+                  <td className="py-3 text-muted-foreground">{row.campaign}</td>
+                  <td className="py-3 font-bold text-right">{row.visits}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function EventsView({ events }: { events: { total: number; breakdown: any[] } }) {
   const breakdown = events.breakdown || []
   const maxCount = breakdown.length > 0 ? breakdown[0].count : 1
@@ -180,7 +269,7 @@ function EventsView({ events }: { events: { total: number; breakdown: any[] } })
 
 export default function AnalyticsDashboard({ site, stats }: { site: any; stats: any }) {
   const [mounted, setMounted] = useState(false)
-  const [activeTab, setActiveTab] = useState<'overview' | 'events'>('overview')
+  const [activeTab, setActiveTab] = useState<'overview' | 'campaigns' | 'events'>('overview')
   const [lastUpdated, setLastUpdated] = useState(new Date())
   const [secondsAgo, setSecondsAgo] = useState(0)
   const router = useRouter()
@@ -254,7 +343,7 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
 
       {/* Tab switcher */}
       <div className="flex gap-1 p-1 bg-input rounded-2xl w-fit mb-8">
-        {(['overview', 'events'] as const).map(tab => (
+        {(['overview', 'campaigns', 'events'] as const).map(tab => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -277,6 +366,8 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
       {/* Tab content */}
       {activeTab === 'events' ? (
         <EventsView events={stats.events} />
+      ) : activeTab === 'campaigns' ? (
+        <CampaignsView utm={stats.utm} />
       ) : (
         <>
           {/* Metric cards */}

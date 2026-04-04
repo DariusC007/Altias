@@ -3,10 +3,26 @@ import { createServiceClient } from '@/lib/supabase/service'
 import crypto from 'crypto'
 import { UAParser } from 'ua-parser-js'
 
+function extractUtm(rawUrl: string) {
+  try {
+    const u = new URL(rawUrl)
+    return {
+      utm_source:   u.searchParams.get('utm_source')   || null,
+      utm_medium:   u.searchParams.get('utm_medium')   || null,
+      utm_campaign: u.searchParams.get('utm_campaign') || null,
+      utm_term:     u.searchParams.get('utm_term')     || null,
+      utm_content:  u.searchParams.get('utm_content')  || null,
+    }
+  } catch {
+    return { utm_source: null, utm_medium: null, utm_campaign: null, utm_term: null, utm_content: null }
+  }
+}
+
 export async function POST(req: Request) {
   try {
     const bodyText = await req.text()
     const { siteId, url, referrer, userAgent } = JSON.parse(bodyText)
+    const utm = extractUtm(url ?? '')
 
     if (!siteId || !url) {
       return NextResponse.json({ error: 'Missing req data' }, { status: 400 })
@@ -76,6 +92,7 @@ export async function POST(req: Request) {
       browser,
       os,
       device_type,
+      ...utm,
     })
 
     if (error) {
