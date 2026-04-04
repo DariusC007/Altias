@@ -32,11 +32,18 @@ export async function POST(req: Request) {
       }
     }
 
-    // Hash IP + UserAgent for anonymity (daily rotation)
+    // visitor_hash — daily rotating hash for bounce rate (privacy: can't track across days)
     const dateSalt = new Date().toISOString().split('T')[0]
     const visitor_hash = crypto
       .createHash('sha256')
       .update(ip + userAgent + dateSalt + siteId)
+      .digest('hex')
+
+    // session_hash — stable hash for unique visitor counting across date ranges
+    // No date component so the same browser/device maps to one visitor over any range
+    const session_hash = crypto
+      .createHash('sha256')
+      .update(ip + userAgent + siteId)
       .digest('hex')
 
     const db = createServiceClient()
@@ -47,6 +54,7 @@ export async function POST(req: Request) {
       referrer,
       country,
       visitor_hash,
+      session_hash,
     })
 
     if (error) {
