@@ -84,7 +84,22 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_site_stats: {
+        Args: { p_site_id: string; p_from: string }
+        Returns: Json
+      }
+      get_site_chart_data: {
+        Args: { p_site_id: string; p_from: string; p_bucket: string }
+        Returns: Json
+      }
+      get_dashboard_stats: {
+        Args: { p_user_id: string; p_from: string }
+        Returns: Json
+      }
+      get_dashboard_site_stats: {
+        Args: { p_user_id: string; p_from: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

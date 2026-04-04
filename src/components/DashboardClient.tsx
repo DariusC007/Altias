@@ -240,7 +240,7 @@ export default function DashboardClient({
             <div className="lg:col-span-4">
               <div className="bg-secondary-container/30 p-8 rounded-2xl h-full border border-secondary-container/20">
                 <h4 className="text-lg font-bold text-on-secondary-container mb-4">Quick Tip</h4>
-                <p className="text-sm text-on-secondary-container opacity-90 leading-relaxed italic">"Adding metadata tags to your core pages allows Altias to auto-categorize visitors by intent."</p>
+                <p className="text-sm text-on-secondary-container opacity-90 leading-relaxed italic">&ldquo;Adding metadata tags to your core pages allows Altias to auto-categorize visitors by intent.&rdquo;</p>
                 <hr className="my-6 border-secondary-container/50" />
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center">

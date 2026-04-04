@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
-import lookup from 'geoip-lite'
 import crypto from 'crypto'
 
 export async function POST(req: Request) {
@@ -14,28 +13,40 @@ export async function POST(req: Request) {
 
     // IP Extraction
     const forwardedFor = req.headers.get('x-forwarded-for')
-    let ip = forwardedFor ? forwardedFor.split(',')[0] : '127.0.0.1'
+    let ip = forwardedFor ? forwardedFor.split(',')[0].trim() : '127.0.0.1'
     if (ip === '::1') ip = '127.0.0.1'
 
-    // Country Extraction
-    let country = req.headers.get('cf-ipcountry') || null
+    // Country — prefer edge headers (Vercel, Cloudflare), fall back to geoip-lite in local dev
+    let country: string | null =
+      req.headers.get('x-vercel-ip-country') ||
+      req.headers.get('cf-ipcountry') ||
+      null
+
     if (!country && ip !== '127.0.0.1') {
-      const geo = lookup.lookup(ip)
-      if (geo) country = geo.country
+      try {
+        const geoip = await import('geoip-lite')
+        const geo = geoip.default.lookup(ip)
+        if (geo) country = geo.country
+      } catch {
+        // geoip-lite unavailable in this environment — skip
+      }
     }
-    
-    // Hash IP + UserAgent for anonymity
+
+    // Hash IP + UserAgent for anonymity (daily rotation)
     const dateSalt = new Date().toISOString().split('T')[0]
-    const visitor_hash = crypto.createHash('sha256').update(ip + userAgent + dateSalt + siteId).digest('hex')
+    const visitor_hash = crypto
+      .createHash('sha256')
+      .update(ip + userAgent + dateSalt + siteId)
+      .digest('hex')
 
     const db = createServiceClient()
-    
+
     const { error } = await db.from('pageviews').insert({
       site_id: siteId,
       url,
       referrer,
       country,
-      visitor_hash
+      visitor_hash,
     })
 
     if (error) {
@@ -46,14 +57,14 @@ export async function POST(req: Request) {
     return new NextResponse(JSON.stringify({ success: true }), {
       headers: {
         'Access-Control-Allow-Origin': '*',
-        'Content-Type': 'application/json'
-      }
+        'Content-Type': 'application/json',
+      },
     })
   } catch (err) {
     console.error('Tracking Error:', err)
     return new NextResponse(JSON.stringify({ error: 'Internal Error' }), {
       status: 500,
-      headers: { 'Access-Control-Allow-Origin': '*' }
+      headers: { 'Access-Control-Allow-Origin': '*' },
     })
   }
 }
