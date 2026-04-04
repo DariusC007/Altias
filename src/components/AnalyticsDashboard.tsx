@@ -20,13 +20,34 @@ const RANGES = [
   { label: '12 months', value: '12m' },
 ]
 
+const REFRESH_INTERVAL = 30_000 // 30 seconds
+
 export default function AnalyticsDashboard({ site, stats }: { site: any; stats: any }) {
   const [mounted, setMounted] = useState(false)
+  const [lastUpdated, setLastUpdated] = useState(new Date())
+  const [secondsAgo, setSecondsAgo] = useState(0)
   const router = useRouter()
 
   useEffect(() => {
     setMounted(true)
-  }, [])
+
+    // Auto-refresh data
+    const refresh = setInterval(() => {
+      router.refresh()
+      setLastUpdated(new Date())
+      setSecondsAgo(0)
+    }, REFRESH_INTERVAL)
+
+    // Update "X seconds ago" counter every second
+    const ticker = setInterval(() => {
+      setSecondsAgo(s => s + 1)
+    }, 1000)
+
+    return () => {
+      clearInterval(refresh)
+      clearInterval(ticker)
+    }
+  }, [router])
 
   if (!mounted) return <div className="p-8">Loading dashboard analytics...</div>
 
@@ -44,6 +65,10 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
             <h1 className="text-3xl font-bold tracking-tight">{site.name}</h1>
             <span className="text-xs font-mono px-2 py-1 bg-input rounded border border-border/50 text-muted-foreground">
               {site.domain}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-green-600 dark:text-green-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+              {secondsAgo < 5 ? 'Just updated' : `${secondsAgo}s ago`}
             </span>
           </div>
         </div>

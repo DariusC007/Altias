@@ -1,6 +1,7 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import AddSiteModal from '@/components/AddSiteModal'
 import Link from 'next/link'
 
@@ -44,6 +45,17 @@ export default function DashboardClient({
   sitesThisMonth: number
 }) {
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [secondsAgo, setSecondsAgo] = useState(0)
+  const router = useRouter()
+
+  useEffect(() => {
+    const refresh = setInterval(() => {
+      router.refresh()
+      setSecondsAgo(0)
+    }, 30_000)
+    const ticker = setInterval(() => setSecondsAgo(s => s + 1), 1000)
+    return () => { clearInterval(refresh); clearInterval(ticker) }
+  }, [router])
 
   const userInitial = (user?.user_metadata?.full_name?.[0] ?? user?.email?.[0] ?? '?').toUpperCase()
   const maxSiteViews = Math.max(...(sites?.map(s => siteStats[s.id]?.pageviews ?? 0) ?? [0]), 1)
@@ -72,6 +84,10 @@ export default function DashboardClient({
           </nav>
         </div>
         <div className="flex items-center gap-3">
+          <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-green-600 dark:text-green-400">
+            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+            {secondsAgo < 5 ? 'Just updated' : `${secondsAgo}s ago`}
+          </span>
           <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-sm font-bold select-none">
             {userInitial}
           </div>
