@@ -42,7 +42,7 @@ export default async function SettingsPage({ params }: { params: { siteId: strin
         <ShareToggle
           siteId={site.id}
           initialIsPublic={site.is_public ?? false}
-          shareToken={site.share_token}
+          shareToken={site.share_token ?? ''}
           appUrl={appUrl}
         />
       </div>
