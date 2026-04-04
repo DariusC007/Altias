@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { createServiceClient } from '@/lib/supabase/service'
 import crypto from 'crypto'
+import { UAParser } from 'ua-parser-js'
 
 export async function POST(req: Request) {
   try {
@@ -32,6 +33,24 @@ export async function POST(req: Request) {
       }
     }
 
+    // Parse user agent → browser, OS, device type
+    let browser: string | null = null
+    let os: string | null = null
+    let device_type: string | null = 'Desktop'
+
+    if (userAgent) {
+      const parser = new UAParser(userAgent)
+      const result = parser.getResult()
+
+      browser = result.browser.name ?? null
+      os = result.os.name ?? null
+
+      const deviceType = result.device.type
+      if (deviceType === 'mobile') device_type = 'Mobile'
+      else if (deviceType === 'tablet') device_type = 'Tablet'
+      else device_type = 'Desktop'
+    }
+
     // visitor_hash — daily rotating hash for bounce rate (privacy: can't track across days)
     const dateSalt = new Date().toISOString().split('T')[0]
     const visitor_hash = crypto
@@ -40,7 +59,6 @@ export async function POST(req: Request) {
       .digest('hex')
 
     // session_hash — stable hash for unique visitor counting across date ranges
-    // No date component so the same browser/device maps to one visitor over any range
     const session_hash = crypto
       .createHash('sha256')
       .update(ip + userAgent + siteId)
@@ -55,6 +73,9 @@ export async function POST(req: Request) {
       country,
       visitor_hash,
       session_hash,
+      browser,
+      os,
+      device_type,
     })
 
     if (error) {

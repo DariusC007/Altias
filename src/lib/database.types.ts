@@ -51,8 +51,11 @@ export type Database = {
       }
       pageviews: {
         Row: {
+          browser: string | null
           country: string | null
+          device_type: string | null
           id: string
+          os: string | null
           referrer: string | null
           session_hash: string | null
           site_id: string | null
@@ -61,8 +64,11 @@ export type Database = {
           visitor_hash: string | null
         }
         Insert: {
+          browser?: string | null
           country?: string | null
+          device_type?: string | null
           id?: string
+          os?: string | null
           referrer?: string | null
           session_hash?: string | null
           site_id?: string | null
@@ -71,8 +77,11 @@ export type Database = {
           visitor_hash?: string | null
         }
         Update: {
+          browser?: string | null
           country?: string | null
+          device_type?: string | null
           id?: string
+          os?: string | null
           referrer?: string | null
           session_hash?: string | null
           site_id?: string | null
@@ -119,6 +128,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_site_device_stats: {
+        Args: { p_site_id: string; p_from: string }
+        Returns: Json
+      }
       get_site_events: {
         Args: { p_site_id: string; p_from: string }
         Returns: Json

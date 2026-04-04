@@ -60,8 +60,8 @@ export default async function SitePage({
 
   if (!site) redirect('/dashboard')
 
-  // All three RPC calls in parallel
-  const [{ data: statsRaw }, { data: chartRaw }, { data: eventsRaw }] = await Promise.all([
+  // All RPC calls in parallel
+  const [{ data: statsRaw }, { data: chartRaw }, { data: eventsRaw }, { data: deviceRaw }] = await Promise.all([
     supabase.rpc('get_site_stats', { p_site_id: params.siteId, p_from: from }),
     supabase.rpc('get_site_chart_data', {
       p_site_id: params.siteId,
@@ -69,10 +69,12 @@ export default async function SitePage({
       p_bucket: isYearly ? 'month' : 'day',
     }),
     supabase.rpc('get_site_events', { p_site_id: params.siteId, p_from: from }),
+    supabase.rpc('get_site_device_stats', { p_site_id: params.siteId, p_from: from }),
   ])
 
   const s = (statsRaw as any) ?? {}
   const e = (eventsRaw as any) ?? {}
+  const dv = (deviceRaw as any) ?? {}
 
   // Fill chart with zeros then overlay real data
   const chartMap = buildChartSkeleton(range)
@@ -96,6 +98,11 @@ export default async function SitePage({
     events: {
       total:     e.total_events     ?? 0,
       breakdown: e.event_breakdown  ?? [],
+    },
+    devices: {
+      browsers: dv.browsers      ?? [],
+      os:       dv.os_breakdown  ?? [],
+      devices:  dv.devices       ?? [],
     },
   }
 

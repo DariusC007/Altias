@@ -4,7 +4,7 @@
 ## Feature Roadmap — Making Altias a Powerful SaaS
 
 ### Priority Order
-1. Custom events + goals (biggest product leap)
+1. ~~Custom events + goals (biggest product leap)~~ ✓
 2. Browser / OS / device breakdown (low effort, fills an obvious gap)
 3. UTM parameter tracking (zero snippet changes needed)
 4. Public shareable dashboards (viral loop)
@@ -34,7 +34,7 @@
 
 ### Differentiators
 
-- [ ] **Browser / OS / Device Breakdown** — Parse `userAgent` (already in `/api/track`) into browser family, OS, device type. Store on `pageviews` row. Show Mobile vs Desktop, Chrome vs Safari breakdown cards.
+- [x] **Browser / OS / Device Breakdown** — Parse `userAgent` (already in `/api/track`) into browser family, OS, device type. Store on `pageviews` row. Show Mobile vs Desktop, Chrome vs Safari breakdown cards.
 - [ ] **Exit Pages** — Track the last page per session using `session_hash`. Show which pages visitors leave from — high signal for broken funnels.
 - [ ] **Heatmaps (Click Maps)** — Track `click` events with `x/y` coordinates normalized to viewport. Render a click overlay on a page screenshot. Nobody in the privacy-first analytics space does this well.
 - [ ] **Uptime Monitoring** — Poll customer domains on a cron, store response time + status code. Show a status indicator and response time graph. Keeps users logging in daily even on low-traffic days.

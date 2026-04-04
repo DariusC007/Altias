@@ -376,7 +376,7 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
           </div>
 
           {/* Tables */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
             {/* Top Pages */}
             <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
               <h3 className="text-xl font-bold mb-6">Top Pages</h3>
@@ -434,6 +434,98 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
                       <span className="text-sm font-bold">{c.count}</span>
                     </div>
                   ))
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Device / Browser / OS breakdown */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Browsers */}
+            <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
+              <h3 className="text-xl font-bold mb-6">Browsers</h3>
+              <div className="space-y-4">
+                {(stats.devices?.browsers || []).length === 0 ? (
+                  <p className="text-muted-foreground text-sm py-10 text-center">No data yet.</p>
+                ) : (
+                  (() => {
+                    const total = stats.devices.browsers.reduce((s: number, b: any) => s + b.count, 0)
+                    return stats.devices.browsers.map((b: any) => (
+                      <div key={b.browser} className="flex items-center justify-between">
+                        <p className="text-sm font-medium truncate flex-1 mr-4">{b.browser}</p>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <div className="h-1.5 w-16 bg-input rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-primary"
+                              style={{ width: `${total > 0 ? (b.count / total) * 100 : 0}%` }}
+                            />
+                          </div>
+                          <span className="text-sm font-bold w-8 text-right">{b.count}</span>
+                        </div>
+                      </div>
+                    ))
+                  })()
+                )}
+              </div>
+            </div>
+
+            {/* Operating Systems */}
+            <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
+              <h3 className="text-xl font-bold mb-6">Operating Systems</h3>
+              <div className="space-y-4">
+                {(stats.devices?.os || []).length === 0 ? (
+                  <p className="text-muted-foreground text-sm py-10 text-center">No data yet.</p>
+                ) : (
+                  (() => {
+                    const total = stats.devices.os.reduce((s: number, o: any) => s + o.count, 0)
+                    return stats.devices.os.map((o: any) => (
+                      <div key={o.os} className="flex items-center justify-between">
+                        <p className="text-sm font-medium truncate flex-1 mr-4">{o.os}</p>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <div className="h-1.5 w-16 bg-input rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-emerald-500"
+                              style={{ width: `${total > 0 ? (o.count / total) * 100 : 0}%` }}
+                            />
+                          </div>
+                          <span className="text-sm font-bold w-8 text-right">{o.count}</span>
+                        </div>
+                      </div>
+                    ))
+                  })()
+                )}
+              </div>
+            </div>
+
+            {/* Devices */}
+            <div className="bg-card p-8 rounded-3xl border border-border/30 shadow-sm">
+              <h3 className="text-xl font-bold mb-6">Devices</h3>
+              <div className="space-y-4">
+                {(stats.devices?.devices || []).length === 0 ? (
+                  <p className="text-muted-foreground text-sm py-10 text-center">No data yet.</p>
+                ) : (
+                  (() => {
+                    const total = stats.devices.devices.reduce((s: number, d: any) => s + d.count, 0)
+                    const colorMap: Record<string, string> = {
+                      Desktop: 'bg-primary',
+                      Mobile: 'bg-emerald-500',
+                      Tablet: 'bg-amber-500',
+                    }
+                    return stats.devices.devices.map((d: any) => (
+                      <div key={d.device_type} className="flex items-center justify-between">
+                        <p className="text-sm font-medium flex-1 mr-4">{d.device_type}</p>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <div className="h-1.5 w-16 bg-input rounded-full overflow-hidden">
+                            <div
+                              className={`h-full rounded-full ${colorMap[d.device_type] ?? 'bg-primary'}`}
+                              style={{ width: `${total > 0 ? (d.count / total) * 100 : 0}%` }}
+                            />
+                          </div>
+                          <span className="text-sm font-bold w-8 text-right">{d.count}</span>
+                        </div>
+                      </div>
+                    ))
+                  })()
                 )}
               </div>
             </div>
