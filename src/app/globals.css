@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+@layer base {
+  :root {
+    --background: 210 33% 98%; /* #f7f9fb */
+    --foreground: 200 15% 20%; /* #2a3439 */
+
+    /* Stitch Surface Tonal Palette */
+    --surface: 210 33% 98%; /* #f7f9fb */
+    --surface-bright: 210 33% 98%; /* #f7f9fb */
+    --surface-container-lowest: 0 0% 100%; /* #ffffff */
+    --surface-container-low: 206 33% 95%; /* #f0f4f7 */
+    --surface-container: 202 33% 92%; /* #e8eff3 */
+    --surface-container-high: 203 30% 90%; /* #e1e9ee */
+    --surface-container-highest: 201 32% 88%; /* #d9e4ea */
+
+    --on-surface: 200 15% 20%; /* #2a3439 */
+    --on-surface-variant: 200 8% 37%; /* #566166 */
+
+    /* Primary */
+    --primary: 243 75% 58%; /* #4d44e3 */
+    --primary-dim: 244 61% 52%; /* #4034d7 */
+    --primary-container: 246 100% 94%; /* #e2dfff */
+    --on-primary: 267 100% 98%; /* #faf6ff */
+    --on-primary-container: 244 62% 52%; /* #3f33d6 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 20%;
+
+    --popover: 210 33% 98%;
+    --popover-foreground: 200 15% 20%;
+
+    --secondary: 215 19% 39%; /* #506076 */
+    --secondary-container: 216 100% 91%; /* #d3e4fe */
+    --secondary-foreground: 220 100% 98%;
+    --on-secondary-container: 213 22% 33%; /* #435368 */
+
+    --muted: 210 14% 89%;
+    --muted-foreground: 200 8% 37%;
+
+    --accent: 206 33% 95%;
+    --accent-foreground: 200 15% 20%;
+
+    --destructive: 349 43% 43%; /* #9e3f4e */
+    --destructive-foreground: 0 100% 98%; /* #fff7f7 */
+
+    /* Ghost border fallback 15% opacity usually */
+    --border: 199 13% 69%; /* #a9b4b9 */
+    --input: 201 32% 88%; /* surface-container-highest */
+    --ring: 243 75% 58%;
+
+    --outline: 200 10% 50%;         /* #7a8b92 */
+    --outline-variant: 200 15% 80%; /* #c3ced3 */
+
+    --secondary-fixed: 216 100% 91%;    /* #d3e4fe */
+    --on-secondary-fixed: 213 22% 33%;  /* #435368 */
+
+    --error: 349 43% 43%;           /* #9e3f4e */
+    --error-container: 349 100% 95%; /* #ffe8eb */
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* For true compliance with 'Digital Curator', dark mode is muted and deeply tonal */
+    --background: 200 15% 6%;
+    --foreground: 210 33% 98%;
+
+    --surface: 200 15% 6%;
+    --surface-bright: 200 15% 10%;
+    --surface-container-lowest: 200 20% 4%;
+    --surface-container-low: 200 15% 8%;
+    --surface-container: 200 15% 10%;
+    --surface-container-high: 200 15% 12%;
+    --surface-container-highest: 200 15% 15%;
+
+    --on-surface: 210 33% 98%;
+    --on-surface-variant: 200 10% 70%;
+
+    --primary: 243 75% 68%;
+    --primary-dim: 243 75% 58%;
+    --primary-container: 244 62% 20%;
+    --on-primary: 260 100% 98%;
+    --on-primary-container: 246 100% 94%;
+
+    --card: 200 15% 10%;
+    --card-foreground: 210 33% 98%;
+
+    --popover: 200 15% 6%;
+    --popover-foreground: 210 33% 98%;
+
+    --secondary: 215 19% 49%;
+    --secondary-container: 215 20% 20%;
+    --secondary-foreground: 220 100% 98%;
+    --on-secondary-container: 216 100% 91%;
+
+    --muted: 200 15% 15%;
+    --muted-foreground: 200 10% 70%;
+
+    --accent: 200 15% 15%;
+    --accent-foreground: 210 33% 98%;
+
+    --destructive: 349 43% 53%;
+    --destructive-foreground: 0 100% 98%;
+
+    --border: 200 15% 25%;
+    --input: 200 15% 15%;
+    --ring: 243 75% 68%;
+
+    --outline: 200 10% 40%;
+    --outline-variant: 200 15% 25%;
+
+    --secondary-fixed: 215 20% 20%;
+    --on-secondary-fixed: 216 100% 91%;
+
+    --error: 349 43% 60%;
+    --error-container: 349 43% 20%;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+  
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}

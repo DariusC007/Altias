@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary-fixed": "#d2d9f8",
+                    "on-primary-container": "#3f33d6",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed": "#d3e4fe",
+                    "surface-container-low": "#f0f4f7",
+                    "primary-fixed-dim": "#d2d0ff",
+                    "primary-container": "#e2dfff",
+                    "on-tertiary-container": "#444c65",
+                    "on-primary": "#faf6ff",
+                    "on-tertiary-fixed": "#323951",
+                    "secondary-container": "#d3e4fe",
+                    "surface-container": "#e8eff3",
+                    "on-tertiary": "#faf8ff",
+                    "on-secondary-fixed": "#314055",
+                    "inverse-on-surface": "#9a9d9f",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary": "#575e78",
+                    "surface-container-high": "#e1e9ee",
+                    "outline-variant": "#a9b4b9",
+                    "on-error-container": "#782232",
+                    "on-background": "#2a3439",
+                    "on-primary-fixed-variant": "#4a40e0",
+                    "primary-dim": "#4034d7",
+                    "tertiary-container": "#d2d9f8",
+                    "on-secondary-fixed-variant": "#4d5d73",
+                    "surface-container-highest": "#d9e4ea",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-fixed-variant": "#4e556f",
+                    "error-dim": "#4f0116",
+                    "secondary": "#506076",
+                    "surface-dim": "#cfdce3",
+                    "secondary-fixed-dim": "#c5d6f0",
+                    "on-surface": "#2a3439",
+                    "on-secondary-container": "#435368",
+                    "inverse-primary": "#8582ff",
+                    "secondary-dim": "#44546a",
+                    "background": "#f7f9fb",
+                    "on-surface-variant": "#566166",
+                    "surface-variant": "#d9e4ea",
+                    "tertiary-fixed-dim": "#c4cbe9",
+                    "outline": "#717c82",
+                    "inverse-surface": "#0b0f10",
+                    "on-primary-fixed": "#2a13c5",
+                    "surface-tint": "#4d44e3",
+                    "primary-fixed": "#e2dfff",
+                    "tertiary-dim": "#4b526c",
+                    "error-container": "#ff8b9a",
+                    "on-error": "#fff7f7",
+                    "primary": "#4d44e3",
+                    "error": "#9e3f4e",
+                    "on-secondary": "#f7f9ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="flex flex-col h-full p-4 border-r border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 w-64 shrink-0">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-lg">data_thresholding</span>
+</div>
+<div>
+<h1 class="text-lg font-semibold text-slate-900 dark:text-slate-50 tracking-tight">Altus</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Analytics</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-md font-medium text-sm" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-md font-medium text-sm" href="#">
+<span class="material-symbols-outlined">web</span>
+                Sites
+            </a>
+<!-- Active State for Settings -->
+<a class="flex items-center gap-3 px-3 py-2 text-slate-900 dark:text-slate-50 bg-slate-200 dark:bg-slate-800 rounded-md transition-all duration-200 font-medium text-sm" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-md font-medium text-sm" href="#">
+<span class="material-symbols-outlined">payments</span>
+                Billing
+            </a>
+</nav>
+<div class="mt-auto pt-4">
+<div class="p-4 bg-primary-container rounded-xl flex flex-col gap-3">
+<p class="text-xs font-semibold text-on-primary-container leading-tight">Unlock deeper insights with premium.</p>
+<button class="bg-primary text-on-primary py-2 px-4 rounded-lg text-xs font-bold transition-transform active:scale-95">Upgrade</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- TopNavBar Component -->
+<header class="flex justify-between items-center px-6 py-3 w-full sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-2 py-1 rounded" href="#">Today</a>
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-2 py-1 rounded" href="#">7d</a>
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-2 py-1 rounded" href="#">30d</a>
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-2 py-1 rounded" href="#">12mo</a>
+<a class="text-slate-500 dark:text-slate-400 font-inter tracking-tight text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200 px-2 py-1 rounded" href="#">Custom</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant text-sm font-medium hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                    Site Selector
+                </button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="Account Avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional woman in a bright office with soft natural lighting and a minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1Eyqm4m5nev8Qqp4ynH4TZRghsFJVLwxo1aDIddDJLQm64HH8R0Y2y4hwapArLadEkBspCXJX-mRasuR4tsYeZ0jSpSXC8KxdtKXCnwbOx6GKYMpsUANlHpTsJo_4UyQtgjMTh70azAK7raxUpQYxhW5_jBcwfA6E6M-mKpDZnQ6_jLs2dl5pdXpkGkoHLd5wGV-25GL0djmIkRfknEThnH9DooKBFfA_IK7tgtcl3YuX8__zucDsLGqXPAIzGgtEUZ6axi38hvM"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<section class="flex-1 overflow-y-auto p-8 max-w-5xl mx-auto w-full">
+<div class="mb-10">
+<nav class="flex items-center gap-2 text-sm text-on-surface-variant mb-4">
+<span>Settings</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-on-surface font-medium">Tracking Snippet</span>
+</nav>
+<h2 class="text-3xl font-bold tracking-tight text-on-surface mb-2">Tracking Snippet</h2>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed">To begin collecting data, you must integrate the Altus script into your application's global header.</p>
+</div>
+<!-- Bento Layout for Snippet and Instructions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Snippet Card -->
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10 shadow-[0_4px_20px_-4px_rgba(42,52,57,0.04)]">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">code</span>
+</div>
+<h3 class="font-semibold text-lg">JavaScript Snippet</h3>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold transition-transform active:scale-95">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+                                Copy Snippet
+                            </button>
+</div>
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary/5 to-primary/10 rounded-xl blur opacity-75"></div>
+<div class="relative bg-on-surface text-surface-container-lowest p-6 rounded-lg font-mono text-sm leading-relaxed overflow-x-auto">
+<span class="text-indigo-300">&lt;script</span> <span class="text-blue-300">defer</span> <span class="text-blue-300">src</span>=<span class="text-emerald-300">"https://altus.io/track.js"</span> <span class="text-blue-300">data-site</span>=<span class="text-emerald-300">"SITE_ID"</span><span class="text-indigo-300">&gt;&lt;/script&gt;</span>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-container-low">
+<h4 class="text-sm font-bold uppercase tracking-wider text-on-surface-variant mb-4">Implementation Instructions</h4>
+<div class="space-y-4">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-xs font-bold text-on-surface">1</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Copy the script snippet above to your clipboard.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-xs font-bold text-on-surface">2</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Paste it into the <code class="bg-surface-container-low px-1.5 py-0.5 rounded text-primary font-mono font-bold">&lt;head&gt;</code> section of your website’s HTML template.</p>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-xs font-bold text-on-surface">3</div>
+<p class="text-sm text-on-surface-variant leading-relaxed">Verify the installation by visiting your site and checking the <span class="font-bold text-on-surface">Sites</span> tab in Altus.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Info Panels -->
+<div class="space-y-6">
+<div class="bg-surface-container-low rounded-xl p-6 border border-outline-variant/5">
+<h4 class="font-bold text-sm mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">verified_user</span>
+                            Privacy Focus
+                        </h4>
+<p class="text-xs text-on-surface-variant leading-relaxed mb-4">Altus is built to be lightweight and privacy-friendly. Our snippet is less than 1KB and doesn't use cookies.</p>
+<a class="text-xs font-bold text-primary flex items-center gap-1 hover:underline" href="#">
+                            Read our Privacy Policy
+                            <span class="material-symbols-outlined text-[12px]">arrow_outward</span>
+</a>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 border border-outline-variant/10 shadow-sm">
+<h4 class="font-bold text-sm mb-3">Verification Status</h4>
+<div class="flex items-center gap-3 p-3 bg-error-container/20 rounded-lg">
+<span class="material-symbols-outlined text-error" data-weight="fill">error</span>
+<div class="flex-1">
+<p class="text-xs font-bold text-on-error-container">Not Detected</p>
+<p class="text-[10px] text-on-error-container/80">Last check: 2 minutes ago</p>
+</div>
+</div>
+<button class="w-full mt-4 py-2 border border-outline-variant rounded-lg text-xs font-bold hover:bg-surface-container-low transition-colors">
+                            Re-verify Site
+                        </button>
+</div>
+<div class="rounded-xl overflow-hidden relative group aspect-video">
+<img class="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="abstract close-up of a high-resolution glowing digital monitor displaying lines of code in a dark room with purple and blue ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMKEu8n8PfJWEnJgR7rWehRSYYNnYwMi2Dj9NwiYWAhq0zuNA_0eY9BLgWhnVZBmnxLDE7Wugp6EEQ3o-GWSIfpZEw96RLArQLYOtvf1l2ujwRO8KvImuZLhlE1x2xiU-MVqANtde-VyYCcYJgfcM67IAUmOjUbANB_52FUuVAcbZ1my5suoMwoxdW0xR0kk2znh1HxzS-4KbuWpYzLKjunoJPm2qcbT1Yvkd7seVGsZHRoJ2hOAplh1GyCZYjZDdD6jSQs3RPUTE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+<div class="absolute bottom-4 left-4">
+<p class="text-[10px] font-bold uppercase tracking-widest text-primary">Pro Tip</p>
+<p class="text-xs font-medium text-on-surface-variant">Use the API for custom events.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<footer class="mt-16 pt-8 border-t border-surface-container-low flex justify-between items-center text-on-surface-variant text-xs">
+<p>© 2024 Altus Analytics Inc.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Documentation</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+<a class="hover:text-primary transition-colors" href="#">API Reference</a>
+</div>
+</footer>
+</section>
+</main>
+</body></html>

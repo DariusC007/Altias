@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6558f5"/>
+      <stop offset="100%" stop-color="#3a31c8"/>
+    </linearGradient>
+    <linearGradient id="bar3g" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop offset="0%" stop-color="white" stop-opacity="1"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0.75"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100" height="100" rx="22" fill="url(#bg)"/>
+
+  <!-- Subtle top-left sheen -->
+  <ellipse cx="30" cy="18" rx="38" ry="22" fill="white" fill-opacity="0.06"/>
+
+  <!-- Bar 1 — shortest -->
+  <rect x="13" y="59" width="19" height="27" rx="5" fill="white" fill-opacity="0.38"/>
+
+  <!-- Bar 2 — medium -->
+  <rect x="40.5" y="43" width="19" height="43" rx="5" fill="white" fill-opacity="0.62"/>
+
+  <!-- Bar 3 — tallest, full white -->
+  <rect x="68" y="25" width="19" height="61" rx="5" fill="url(#bar3g)"/>
+
+  <!-- Trend line -->
+  <polyline
+    points="22.5,57  50,41  77.5,23"
+    fill="none"
+    stroke="white"
+    stroke-width="3.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-opacity="0.35"
+  />
+
+  <!-- Peak dot with glow -->
+  <circle cx="77.5" cy="23" r="5.5" fill="white" filter="url(#glow)"/>
+</svg>
