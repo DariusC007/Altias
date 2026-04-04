@@ -44,10 +44,11 @@ export default async function SitePage({
   searchParams,
 }: {
   params: { siteId: string }
-  searchParams: { range?: string }
+  searchParams: Promise<{ range?: string }>
 }) {
   const supabase = createClient()
-  const range = searchParams.range || '7d'
+  const { range: rangeParam } = await searchParams
+  const range = rangeParam || '7d'
   const isYearly = range === '12m'
   const from = getDateFrom(range)
 
@@ -59,17 +60,19 @@ export default async function SitePage({
 
   if (!site) redirect('/dashboard')
 
-  // Both RPC calls in parallel — each returns a tiny JSON summary, not raw rows
-  const [{ data: statsRaw }, { data: chartRaw }] = await Promise.all([
+  // All three RPC calls in parallel
+  const [{ data: statsRaw }, { data: chartRaw }, { data: eventsRaw }] = await Promise.all([
     supabase.rpc('get_site_stats', { p_site_id: params.siteId, p_from: from }),
     supabase.rpc('get_site_chart_data', {
       p_site_id: params.siteId,
       p_from: from,
       p_bucket: isYearly ? 'month' : 'day',
     }),
+    supabase.rpc('get_site_events', { p_site_id: params.siteId, p_from: from }),
   ])
 
   const s = (statsRaw as any) ?? {}
+  const e = (eventsRaw as any) ?? {}
 
   // Fill chart with zeros then overlay real data
   const chartMap = buildChartSkeleton(range)
@@ -82,14 +85,18 @@ export default async function SitePage({
   })
 
   const stats = {
-    pageviews:    s.total_views    ?? 0,
-    visitors:     s.unique_visitors ?? 0,
-    bounceRate:   s.bounce_rate    ?? 0,
-    chartData:    Array.from(chartMap.entries()).map(([date, v]) => ({ date, ...v })),
-    topPages:     s.top_pages      ?? [],
-    sources:      s.top_referrers  ?? [],
-    topCountries: s.top_countries  ?? [],
+    pageviews:      s.total_views      ?? 0,
+    visitors:       s.unique_visitors  ?? 0,
+    bounceRate:     s.bounce_rate      ?? 0,
+    chartData:      Array.from(chartMap.entries()).map(([date, v]) => ({ date, ...v })),
+    topPages:       s.top_pages        ?? [],
+    sources:        s.top_referrers    ?? [],
+    topCountries:   s.top_countries    ?? [],
     range,
+    events: {
+      total:     e.total_events     ?? 0,
+      breakdown: e.event_breakdown  ?? [],
+    },
   }
 
   return <AnalyticsDashboard site={site} stats={stats} />

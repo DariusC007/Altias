@@ -14,6 +14,41 @@ export type Database = {
   }
   public: {
     Tables: {
+      events: {
+        Row: {
+          id: string
+          site_id: string | null
+          name: string
+          metadata: Json | null
+          session_hash: string | null
+          timestamp: string | null
+        }
+        Insert: {
+          id?: string
+          site_id?: string | null
+          name: string
+          metadata?: Json | null
+          session_hash?: string | null
+          timestamp?: string | null
+        }
+        Update: {
+          id?: string
+          site_id?: string | null
+          name?: string
+          metadata?: Json | null
+          session_hash?: string | null
+          timestamp?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "events_site_id_fkey"
+            columns: ["site_id"]
+            isOneToOne: false
+            referencedRelation: "sites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pageviews: {
         Row: {
           country: string | null
@@ -84,6 +119,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      get_site_events: {
+        Args: { p_site_id: string; p_from: string }
+        Returns: Json
+      }
       get_site_stats: {
         Args: { p_site_id: string; p_from: string }
         Returns: Json

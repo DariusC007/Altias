@@ -35,6 +35,28 @@ export default async function SettingsPage({ params }: { params: { siteId: strin
         </div>
       </div>
 
+      <div className="bg-card p-8 rounded-2xl border border-border shadow-sm mb-8">
+        <h2 className="text-xl font-semibold mb-2">Custom Events</h2>
+        <p className="text-muted-foreground mb-6">
+          After adding the tracking script, call <code className="bg-input px-1.5 py-0.5 rounded text-sm font-mono">altias()</code> anywhere in your site&apos;s JavaScript to track custom events.
+        </p>
+        <div className="space-y-3">
+          <pre className="bg-input p-5 rounded-xl overflow-x-auto text-sm font-mono leading-relaxed text-foreground">
+{`// Track a simple event
+altias('event', 'signup')
+
+// Track an event with metadata
+altias('event', 'purchase', { plan: 'pro', value: 29 })
+
+// Track a button click
+document.querySelector('#cta').addEventListener('click', () => {
+  altias('event', 'cta_click')
+})`}
+          </pre>
+        </div>
+        <p className="text-xs text-muted-foreground mt-4">Events appear under the <strong>Events</strong> tab on your dashboard.</p>
+      </div>
+
       <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
         <h2 className="text-xl font-semibold mb-2 text-destructive">Danger Zone</h2>
         <p className="text-sm text-muted-foreground mb-6">Deleting a site will permanently erase all its analytics data.</p>

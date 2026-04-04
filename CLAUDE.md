@@ -30,8 +30,9 @@ NEXT_PUBLIC_APP_URL=         # Used to generate the tracking snippet URL in sett
 
 ### Data flow — tracking pipeline
 1. `public/track.js` — the snippet embedded on customer sites. On page load it reads `data-site` from its own `<script>` tag and POSTs to `/api/track`.
-2. `src/app/api/track/route.ts` — receives POST, extracts IP → country (via `cf-ipcountry` header or `geoip-lite`), hashes `ip + userAgent + date + siteId` into a daily `visitor_hash` for privacy, then inserts a row into `pageviews`.
+2. `src/app/api/track/route.ts` — receives POST, extracts IP → country (prefers `x-vercel-ip-country`, falls back to `cf-ipcountry`, then `geoip-lite` for local dev). Produces two hashes: `visitor_hash` (`ip+ua+date+siteId`, rotates daily, used for bounce rate) and `session_hash` (`ip+ua+siteId`, stable, used for unique visitor counts across date ranges). Inserts into `pageviews` via the service role client (bypasses RLS).
 3. `src/app/api/logout/route.ts` — handles logout via POST form action.
+4. `src/app/api/sites/[siteId]/route.ts` — `DELETE` endpoint; verifies ownership via user session before deleting (used by `DeleteSiteButton`).
 
 ### Supabase schema (`src/lib/database.types.ts`)
 - **`sites`** — `id, user_id, name, domain, created_at`
@@ -50,6 +51,7 @@ NEXT_PUBLIC_APP_URL=         # Used to generate the tracking snippet URL in sett
 - `/dashboard/[siteId]` — per-site analytics; all aggregation (unique visitors, top pages, referrers, chart data) is done in the Server Component before passing a `stats` prop to `AnalyticsDashboard`
 - `/settings/[siteId]` — shows the embeddable `<script>` snippet and a danger zone for site deletion
 - `/api/track` — public POST endpoint (CORS open) for the tracking script
+- `/api/sites/[siteId]` — DELETE (authenticated, ownership-checked)
 
 ### Auth protection
 Both `src/app/dashboard/layout.tsx` and `src/app/settings/layout.tsx` call `supabase.auth.getUser()` and redirect unauthenticated users to `/login`. The middleware only refreshes the session — it does **not** enforce auth itself.
@@ -60,10 +62,5 @@ Tailwind with a CSS-variable color system (`--background`, `--foreground`, `--pr
 ### Client vs Server Components
 Pages under `src/app/` are Server Components by default and fetch data directly from Supabase. Interactive components (`'use client'`) live in `src/components/` — e.g., `DashboardClient` (site list + AddSite modal trigger), `AnalyticsDashboard` (Recharts rendering, which requires `mounted` guard to avoid SSR hydration mismatch), `SiteSelector` (dropdown that navigates to `/dashboard/[siteId]` based on current pathname), and `Sidebar` (shared nav rendered by both dashboard and settings layouts).
 
-### Supabase client helpers
-- `src/lib/supabase/client.ts` — browser client (anon key) for Client Components
-- `src/lib/supabase/server.ts` — server client (anon key + cookies) for Server Components / Route Handlers acting on behalf of the user
-- `src/lib/supabase/service.ts` — service role client (bypasses RLS); used only in `/api/track` for public pageview inserts
-
 ### Database
-Schema and RLS policies live in `supabase/migrations/001_initial_schema.sql`. Run against your Supabase project via the SQL editor or `supabase db push`.
+Schema and RLS policies live in `supabase/migrations/001_initial_schema.sql`. The analytics page calls two Supabase RPC functions — `get_site_stats` and `get_site_chart_data` — that must also be defined in your Supabase project (they are not in the migration file). Run migrations via the SQL editor or `supabase db push`.
