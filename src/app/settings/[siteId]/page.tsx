@@ -57,6 +57,51 @@ document.querySelector('#cta').addEventListener('click', () => {
         <p className="text-xs text-muted-foreground mt-4">Events appear under the <strong>Events</strong> tab on your dashboard.</p>
       </div>
 
+      <div className="bg-card p-8 rounded-2xl border border-border shadow-sm mb-8">
+        <h2 className="text-xl font-semibold mb-2">Campaign Tracking (UTM)</h2>
+        <p className="text-muted-foreground mb-6">
+          Add UTM parameters to any link before sharing it. Every tagged visit is attributed in the <strong>Campaigns</strong> tab — no changes to the tracking script needed.
+        </p>
+
+        <div className="space-y-4 mb-6">
+          {[
+            { label: 'Twitter / X', url: `${site.domain}?utm_source=twitter&utm_medium=social&utm_campaign=my_campaign` },
+            { label: 'Instagram', url: `${site.domain}?utm_source=instagram&utm_medium=social&utm_campaign=my_campaign` },
+            { label: 'Email / Newsletter', url: `${site.domain}?utm_source=newsletter&utm_medium=email&utm_campaign=my_campaign` },
+          ].map(({ label, url }) => (
+            <div key={label}>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">{label}</p>
+              <div className="relative group">
+                <pre className="bg-input p-4 rounded-xl overflow-x-auto text-xs font-mono leading-relaxed text-foreground pr-16">
+                  {url}
+                </pre>
+                <CopyButton text={url} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="bg-input rounded-xl p-5 text-sm space-y-1.5">
+          <p className="font-semibold text-sm mb-2">UTM parameter reference</p>
+          {[
+            ['utm_source', 'Where the traffic comes from', 'twitter, instagram, newsletter'],
+            ['utm_medium', 'The marketing channel', 'social, email, cpc, referral'],
+            ['utm_campaign', 'The specific campaign name', 'launch, april_promo, bio_link'],
+            ['utm_term', 'Paid keyword (optional)', 'web developer'],
+            ['utm_content', 'Differentiate ads/links (optional)', 'banner_v1, cta_button'],
+          ].map(([param, desc, example]) => (
+            <div key={param} className="grid grid-cols-[140px_1fr] gap-2 text-xs">
+              <code className="font-mono text-primary">{param}</code>
+              <span className="text-muted-foreground">{desc} <span className="opacity-60">e.g. {example}</span></span>
+            </div>
+          ))}
+        </div>
+
+        <p className="text-xs text-muted-foreground mt-4">
+          Replace <code className="bg-input px-1 rounded">my_campaign</code> with a meaningful name for each campaign. Results appear in the <strong>Campaigns</strong> tab within 30 seconds of a visit.
+        </p>
+      </div>
+
       <div className="bg-card p-8 rounded-2xl border border-border shadow-sm">
         <h2 className="text-xl font-semibold mb-2 text-destructive">Danger Zone</h2>
         <p className="text-sm text-muted-foreground mb-6">Deleting a site will permanently erase all its analytics data.</p>
