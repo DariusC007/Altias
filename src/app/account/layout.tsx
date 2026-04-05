@@ -11,9 +11,9 @@ export default async function AccountLayout({ children }: { children: React.Reac
   }
 
   return (
-    <div className="min-h-screen bg-background text-foreground flex overflow-hidden">
+    <div className="bg-background text-foreground flex">
       <Sidebar />
-      <div className="flex-1 flex text-on-surface flex-col min-w-0 bg-surface">
+      <div className="flex-1 flex text-on-surface flex-col min-w-0 min-h-screen bg-surface">
         {children}
       </div>
     </div>
