@@ -5,20 +5,25 @@ import { usePathname } from 'next/navigation'
 import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
-  { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', exact: true },
-  { href: '/dashboard', label: 'Sites', icon: 'globe', exact: false, matchSub: true },
-  { href: '/settings', label: 'Settings', icon: 'tune', exact: false },
-  { href: '/account', label: 'Account', icon: 'manage_accounts', exact: false },
-  { href: '#', label: 'Billing', icon: 'credit_card', exact: false },
+  { href: '/dashboard', label: 'Dashboard', icon: 'dashboard' },
+  { href: '/dashboard/sites', label: 'Sites', icon: 'globe' },
+  { href: '/settings', label: 'Settings', icon: 'tune' },
+  { href: '/account', label: 'Account', icon: 'manage_accounts' },
+  { href: '#', label: 'Billing', icon: 'credit_card' },
 ]
 
 export default function Sidebar() {
   const pathname = usePathname()
 
   function isActive(item: typeof navItems[0]) {
-    if (item.exact) return pathname === item.href
-    if (item.matchSub) return pathname !== '/dashboard' && pathname.startsWith('/dashboard')
-    return pathname.startsWith(item.href) && item.href !== '#'
+    if (item.href === '#') return false
+    // Dashboard: exact match only
+    if (item.href === '/dashboard') return pathname === '/dashboard'
+    // Sites: active for /dashboard/sites AND all per-site analytics routes
+    if (item.href === '/dashboard/sites') {
+      return pathname.startsWith('/dashboard/') && pathname !== '/dashboard'
+    }
+    return pathname.startsWith(item.href)
   }
 
   return (

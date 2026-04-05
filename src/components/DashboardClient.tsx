@@ -208,10 +208,17 @@ export default function DashboardClient({
                           <p className="text-sm font-medium text-on-surface">{fmt(visitors)}</p>
                         </td>
                         <td className="px-6 py-5">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-50 text-green-700 border border-green-200">
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                            Active
-                          </span>
+                          {views > 0 ? (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800">
+                              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                              Active
+                            </span>
+                          ) : (
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-muted text-muted-foreground border border-border/30">
+                              <span className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50" />
+                              Inactive
+                            </span>
+                          )}
                         </td>
                         <td className="px-6 py-5 text-right space-x-2">
                           <Link href={`/settings/${site.id}`} title="Settings" className="p-2 inline-flex items-center justify-center text-on-surface-variant hover:text-primary hover:bg-surface-container-high rounded-lg transition-colors">
@@ -241,11 +248,7 @@ export default function DashboardClient({
                     Receive weekly digests for all {sites.length} site{sites.length !== 1 ? 's' : ''} directly in your inbox. Customize which metrics matter most to your team.
                   </p>
                   <div className="flex gap-4">
-                    <button className="px-6 py-2.5 bg-surface-container-lowest text-on-surface text-sm font-bold rounded-xl hover:bg-white border border-outline-variant/10 shadow-ambient transition-colors">Configure Email</button>
-                    <button className="px-6 py-2.5 text-primary-dim text-sm font-bold rounded-xl flex items-center gap-2 hover:bg-surface-container-high transition-colors">
-                      View templates
-                      <span className="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
-                    </button>
+                    <Link href="/account" className="px-6 py-2.5 bg-surface-container-lowest text-on-surface text-sm font-bold rounded-xl hover:bg-white border border-outline-variant/10 shadow-ambient transition-colors">Configure Email</Link>
                   </div>
                 </div>
                 <div className="absolute -right-12 -bottom-12 opacity-10 group-hover:scale-110 transition-transform duration-700 pointer-events-none">

@@ -1,64 +1,95 @@
 import { createClient } from '@/lib/supabase/server'
-import DashboardClient from '@/components/DashboardClient'
+import OverviewDashboard from '@/components/OverviewDashboard'
 
-function getDateFrom(range: string): string {
-  const now = new Date()
-  switch (range) {
-    case '1d': { const d = new Date(now); d.setHours(0, 0, 0, 0); return d.toISOString() }
-    case '30d': { const d = new Date(now); d.setDate(d.getDate() - 30); return d.toISOString() }
-    case '12m': { const d = new Date(now); d.setFullYear(d.getFullYear() - 1); return d.toISOString() }
-    default: { const d = new Date(now); d.setDate(d.getDate() - 7); return d.toISOString() }
-  }
+function getDateFrom(days: number): string {
+  const d = new Date()
+  d.setDate(d.getDate() - days)
+  return d.toISOString()
 }
 
-export default async function DashboardPage({
-  searchParams,
-}: {
-  searchParams: { range?: string }
-}) {
+function buildChartSkeleton(): Map<string, { views: number; visitors: number }> {
+  const map = new Map<string, { views: number; visitors: number }>()
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date()
+    d.setDate(d.getDate() - i)
+    map.set(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), { views: 0, visitors: 0 })
+  }
+  return map
+}
+
+export default async function OverviewPage() {
   const supabase = createClient()
-  const range = searchParams.range || '7d'
-  const from = getDateFrom(range)
 
   const [{ data: { user } }, { data: sites }] = await Promise.all([
     supabase.auth.getUser(),
     supabase.from('sites').select('*').order('created_at', { ascending: false }),
   ])
 
-  const monthStart = new Date()
-  monthStart.setDate(1)
-  monthStart.setHours(0, 0, 0, 0)
-  const sitesThisMonth = sites?.filter(
-    s => s.created_at && new Date(s.created_at) >= monthStart
-  ).length ?? 0
+  const from7  = getDateFrom(7)
+  const from14 = getDateFrom(14)
 
-  let totalPageviews = 0
-  let totalUniqueVisitors = 0
-  const siteStats: Record<string, { pageviews: number; visitors: number }> = {}
+  let totalViews = 0
+  let totalVisitors = 0
+  const currentStats: Record<string, { pageviews: number; visitors: number }> = {}
+  const prevStats:    Record<string, { pageviews: number; visitors: number }> = {}
+  let chartData: { date: string; views: number; visitors: number }[] = []
 
   if (user && sites && sites.length > 0) {
-    const [{ data: agg }, { data: perSite }] = await Promise.all([
-      supabase.rpc('get_dashboard_stats',      { p_user_id: user.id, p_from: from }),
-      supabase.rpc('get_dashboard_site_stats', { p_user_id: user.id, p_from: from }),
+    const [
+      { data: agg },
+      { data: current },
+      { data: twoWeeks },
+      { data: chart },
+    ] = await Promise.all([
+      supabase.rpc('get_dashboard_stats',      { p_user_id: user.id, p_from: from7 }),
+      supabase.rpc('get_dashboard_site_stats', { p_user_id: user.id, p_from: from7 }),
+      supabase.rpc('get_dashboard_site_stats', { p_user_id: user.id, p_from: from14 }),
+      supabase.rpc('get_overview_chart_data',  { p_user_id: user.id, p_from: from7, p_bucket: 'day' }),
     ])
 
-    totalPageviews    = (agg as any)?.total_views      ?? 0
-    totalUniqueVisitors = (agg as any)?.unique_visitors ?? 0
+    totalViews    = (agg as any)?.total_views     ?? 0
+    totalVisitors = (agg as any)?.unique_visitors ?? 0
 
-    ;((perSite as any[]) ?? []).forEach((row: any) => {
-      siteStats[row.site_id] = { pageviews: row.pageviews, visitors: row.visitors }
+    ;((current as any[]) ?? []).forEach((row: any) => {
+      currentStats[row.site_id] = { pageviews: row.pageviews, visitors: row.visitors }
     })
+
+    // previous week = 2-week total minus current week
+    ;((twoWeeks as any[]) ?? []).forEach((row: any) => {
+      const cur = currentStats[row.site_id] ?? { pageviews: 0, visitors: 0 }
+      prevStats[row.site_id] = {
+        pageviews: Math.max(0, (row.pageviews ?? 0) - cur.pageviews),
+        visitors:  Math.max(0, (row.visitors  ?? 0) - cur.visitors),
+      }
+    })
+
+    // Fill chart skeleton
+    const skeleton = buildChartSkeleton()
+    ;((chart as any[]) ?? []).forEach((row: any) => {
+      const key = new Date(row.bucket).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      if (skeleton.has(key)) skeleton.set(key, { views: row.views, visitors: row.visitors })
+    })
+    chartData = Array.from(skeleton.entries()).map(([date, v]) => ({ date, ...v }))
   }
 
+  // Build site performance list
+  const sitePerformance = (sites ?? []).map(site => {
+    const cur  = currentStats[site.id] ?? { pageviews: 0, visitors: 0 }
+    const prev = prevStats[site.id]    ?? { pageviews: 0, visitors: 0 }
+    const change = prev.pageviews > 0
+      ? Math.round(((cur.pageviews - prev.pageviews) / prev.pageviews) * 100)
+      : cur.pageviews > 0 ? 100 : 0
+    return { ...site, ...cur, change }
+  }).sort((a, b) => b.pageviews - a.pageviews)
+
   return (
-    <DashboardClient
-      sites={sites}
+    <OverviewDashboard
       user={user}
-      range={range}
-      totalPageviews={totalPageviews}
-      totalUniqueVisitors={totalUniqueVisitors}
-      siteStats={siteStats}
-      sitesThisMonth={sitesThisMonth}
+      sites={sites ?? []}
+      totalViews={totalViews}
+      totalVisitors={totalVisitors}
+      chartData={chartData}
+      sitePerformance={sitePerformance}
     />
   )
 }

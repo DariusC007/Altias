@@ -201,6 +201,10 @@ export type Database = {
         Args: { p_user_id: string; p_from: string }
         Returns: Json
       }
+      get_overview_chart_data: {
+        Args: { p_user_id: string; p_from: string; p_bucket: string }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never
