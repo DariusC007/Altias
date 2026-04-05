@@ -38,6 +38,10 @@ export default function Sidebar() {
           <span className="material-symbols-outlined text-[20px]">settings</span>
           Settings
         </Link>
+        <Link href="/account" className={`flex items-center gap-3 px-3 py-2 text-sm font-medium transition-all duration-200 rounded-md ${isActive('/account')}`}>
+          <span className="material-symbols-outlined text-[20px]">manage_accounts</span>
+          Account
+        </Link>
         <Link href="#" className="flex items-center gap-3 px-3 py-2 text-sm font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all duration-200 rounded-md">
           <span className="material-symbols-outlined text-[20px]">payments</span>
           Billing
