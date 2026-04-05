@@ -333,6 +333,13 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
             </button>
           ))}
           <Link
+            href={`/dashboard/${site.id}/realtime`}
+            className="inline-flex items-center gap-1.5 px-4 py-2 bg-card border border-border/50 rounded-xl text-sm font-medium hover:bg-accent transition-all"
+          >
+            <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+            Realtime
+          </Link>
+          <Link
             href={`/settings/${site.id}`}
             className="px-4 py-2 bg-card border border-border/50 rounded-xl text-sm font-medium hover:bg-accent transition-all"
           >
