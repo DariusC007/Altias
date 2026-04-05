@@ -1,4 +1,5 @@
 import { Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google'
+import { ThemeProvider } from '@/components/ThemeProvider'
 import './globals.css'
 
 const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans' })
@@ -24,12 +25,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-
       </head>
-      <body className={`${sans.variable} ${mono.variable} font-sans`}>{children}</body>
+      <body className={`${sans.variable} ${mono.variable} font-sans`}>
+        <ThemeProvider>{children}</ThemeProvider>
+      </body>
     </html>
   )
 }

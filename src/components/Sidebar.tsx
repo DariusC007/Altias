@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { ThemeToggle } from './ThemeToggle'
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: 'dashboard', exact: true },
@@ -65,6 +66,9 @@ export default function Sidebar() {
 
       {/* Footer */}
       <div className="px-3 pb-4 space-y-2">
+        <div className="px-0 pb-2 border-t border-border/20 pt-2">
+          <ThemeToggle />
+        </div>
         <div className="bg-primary/6 border border-primary/12 p-4 rounded-2xl">
           <p className="text-xs font-bold text-primary mb-1">Growth Plan</p>
           <p className="text-[11px] text-muted-foreground mb-3 leading-relaxed">Unlock advanced reports and custom retention filters.</p>
@@ -79,5 +83,6 @@ export default function Sidebar() {
         </form>
       </div>
     </aside>
+
   )
 }
