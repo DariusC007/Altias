@@ -347,6 +347,7 @@ export default function LandingPage() {
               <Link href="/login" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Log in</Link>
               <Link href="/register" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Register</Link>
               <Link href="/privacy" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Privacy</Link>
+              <Link href="/dpa" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">DPA</Link>
             </div>
           </div>
         </footer>

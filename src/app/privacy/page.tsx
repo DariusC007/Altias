@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, Shield, CheckCircle2, XCircle, Mail } from 'lucide-react'
+import { ArrowLeft, Shield, CheckCircle2, XCircle, Mail, ExternalLink } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 export const metadata = {
@@ -72,6 +72,17 @@ export default function PrivacyPage() {
             <span className="mx-3 text-border">·</span>
             Applies to <strong className="text-foreground font-semibold">altias.vercel.app</strong> and all sites tracked through Altias
           </p>
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link href="/privacy/visitors" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors">
+              <ExternalLink className="w-3.5 h-3.5" />
+              Visitor Privacy Notice
+            </Link>
+            <span className="text-border self-center">·</span>
+            <Link href="/dpa" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors">
+              <ExternalLink className="w-3.5 h-3.5" />
+              Data Processing Agreement
+            </Link>
+          </div>
         </div>
 
         {/* ── TL;DR ── */}
@@ -334,8 +345,9 @@ export default function PrivacyPage() {
           </Link>
           <p className="text-xs text-on-surface-variant">© 2026 Altias · Privacy-first analytics</p>
           <div className="flex items-center gap-5">
+            <Link href="/privacy/visitors" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Visitor Notice</Link>
+            <Link href="/dpa" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">DPA</Link>
             <Link href="/login" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Log in</Link>
-            <Link href="/register" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Register</Link>
           </div>
         </div>
       </footer>
