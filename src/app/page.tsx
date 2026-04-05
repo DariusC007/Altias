@@ -346,6 +346,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-6">
               <Link href="/login" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Log in</Link>
               <Link href="/register" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Register</Link>
+              <Link href="/privacy" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Privacy</Link>
             </div>
           </div>
         </footer>
