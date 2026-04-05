@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowLeft, Shield, CheckCircle2, XCircle, Mail, ExternalLink } from 'lucide-react'
+import { ArrowLeft, ExternalLink, CheckCircle2, XCircle, ChevronRight, Mail } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 
 export const metadata = {
@@ -8,20 +8,52 @@ export const metadata = {
 }
 
 const sections = [
-  { id: 'overview',    label: 'Overview' },
-  { id: 'what-we-collect',    label: 'What we collect' },
-  { id: 'what-we-dont',       label: 'What we don\'t collect' },
-  { id: 'how-we-use',         label: 'How we use data' },
-  { id: 'retention',          label: 'Data retention' },
-  { id: 'your-rights',        label: 'Your rights' },
-  { id: 'contact',            label: 'Contact' },
+  { id: 'collected',     label: 'What we collect' },
+  { id: 'not-collected', label: "What we don't" },
+  { id: 'usage',         label: 'How we use it' },
+  { id: 'retention',     label: 'Retention' },
+  { id: 'rights',        label: 'Your rights' },
+  { id: 'contact',       label: 'Contact' },
+]
+
+const dataPoints = [
+  {
+    field: 'Page URL',
+    example: '/blog/my-post',
+    why: 'To show which pages receive the most traffic.',
+  },
+  {
+    field: 'Referrer URL',
+    example: 'https://twitter.com',
+    why: 'To show where your traffic comes from.',
+  },
+  {
+    field: 'Country',
+    example: 'RO',
+    why: 'Derived server-side from your IP. The raw IP is never stored.',
+  },
+  {
+    field: 'Visitor hash',
+    example: 'SHA-256(ip·ua·date·site)',
+    why: 'Resets daily. Used for bounce rate. Cannot be reversed.',
+  },
+  {
+    field: 'Session hash',
+    example: 'SHA-256(ip·ua·site)',
+    why: 'Stable per device. Counts unique visitors. Cannot be reversed.',
+  },
+  {
+    field: 'Timestamp',
+    example: '2026-04-05 14:32 UTC',
+    why: 'To build the pageview trend chart in your dashboard.',
+  },
 ]
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-background font-sans">
+    <div className="min-h-screen bg-background font-sans overflow-x-hidden">
 
-      {/* Slim top bar */}
+      {/* ── Sticky nav ── */}
       <header className="sticky top-0 z-50 bg-background/90 backdrop-blur-sm border-b border-border/20">
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between gap-4">
           <Link
@@ -36,8 +68,6 @@ export default function PrivacyPage() {
               Altias
             </span>
           </Link>
-
-          {/* Inline TOC — desktop */}
           <nav className="hidden lg:flex items-center gap-1">
             {sections.map((s) => (
               <a
@@ -49,294 +79,337 @@ export default function PrivacyPage() {
               </a>
             ))}
           </nav>
-
           <ThemeToggle compact />
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-6 pb-32">
+      {/* ── Hero — always dark ── */}
+      <section className="bg-[hsl(200_15%_7%)] relative overflow-hidden">
+        {/* Subtle dot grid */}
+        <div className="absolute inset-0 bg-[radial-gradient(hsl(210_33%_98%/0.06)_1px,transparent_1px)] bg-[size:24px_24px]" />
 
-        {/* ── Hero ── */}
-        <div className="pt-20 pb-16 border-b border-border/15">
-          <div className="flex items-center gap-3 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center">
-              <Shield className="w-5 h-5 text-primary" />
+        <div className="max-w-4xl mx-auto px-6 pt-20 pb-0 relative z-10">
+          {/* Breadcrumb */}
+          <div className="flex items-center gap-2 text-white/30 text-xs font-medium mb-12">
+            <Link href="/" className="hover:text-white/60 transition-colors">Altias</Link>
+            <span>/</span>
+            <span className="text-white/60">Privacy Policy</span>
+          </div>
+
+          {/* Headline block */}
+          <div className="relative mb-10">
+            {/* Decorative "6" */}
+            <div
+              className="absolute -top-10 -right-4 sm:-right-8 font-bold leading-none text-white/5 select-none pointer-events-none tabular-nums"
+              style={{ fontSize: 'clamp(8rem, 22vw, 16rem)' }}
+              aria-hidden="true"
+            >
+              6
             </div>
-            <span className="text-xs font-bold tracking-widest text-primary uppercase">Legal</span>
-          </div>
-          <h1 className="text-5xl sm:text-6xl font-bold tracking-tight text-foreground leading-[1.05] mb-6">
-            Privacy Policy
-          </h1>
-          <p className="text-on-surface-variant">
-            Last updated <time dateTime="2026-04-05">April 5, 2026</time>
-            <span className="mx-3 text-border">·</span>
-            Applies to <strong className="text-foreground font-semibold">altias.vercel.app</strong> and all sites tracked through Altias
-          </p>
-          <div className="mt-6 flex flex-wrap gap-4">
-            <Link href="/privacy/visitors" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors">
-              <ExternalLink className="w-3.5 h-3.5" />
-              Visitor Privacy Notice
-            </Link>
-            <span className="text-border self-center">·</span>
-            <Link href="/dpa" className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-dim transition-colors">
-              <ExternalLink className="w-3.5 h-3.5" />
-              Data Processing Agreement
-            </Link>
-          </div>
-        </div>
 
-        {/* ── TL;DR ── */}
-        <div id="overview" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">00</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">The short version</h2>
-          </div>
-
-          <div className="rounded-2xl border border-primary/20 bg-primary-container/40 p-6 sm:p-8 space-y-4">
-            <p className="text-sm font-bold text-primary uppercase tracking-widest mb-5">TL;DR</p>
-            <ul className="space-y-3">
-              {[
-                'We never set cookies on your visitors\' browsers.',
-                'We never store raw IP addresses.',
-                'We collect only what\'s needed to show you aggregate analytics.',
-                'We do not sell, share, or monetise any data.',
-                'No consent banner is required for GDPR or CCPA compliance.',
-                'You can delete all your data at any time from your dashboard.',
-              ].map((point) => (
-                <li key={point} className="flex items-start gap-3 text-sm text-foreground leading-relaxed">
-                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  {point}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className="mt-8 text-on-surface-variant leading-relaxed">
-            Altias is an analytics service built specifically to give website owners useful traffic data without compromising the privacy of their visitors. The sections below document exactly what we collect, why, and how it is handled.
-          </p>
-        </div>
-
-        {/* ── What we collect ── */}
-        <div id="what-we-collect" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">01</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">What we collect</h2>
-          </div>
-
-          <p className="text-on-surface-variant leading-relaxed mb-8">
-            When a visitor loads a page on a site using the Altias tracking snippet, the following data points are recorded in our database:
-          </p>
-
-          <div className="space-y-4">
-            {[
-              {
-                field: 'Page URL',
-                example: '/blog/my-post',
-                why: 'To show you which pages receive the most traffic.',
-              },
-              {
-                field: 'Referrer URL',
-                example: 'https://twitter.com',
-                why: 'To show you where your traffic comes from.',
-              },
-              {
-                field: 'Country',
-                example: 'RO',
-                why: 'Derived from the request IP at the moment of the visit using a server-side lookup. The raw IP is never written to disk.',
-              },
-              {
-                field: 'Visitor hash',
-                example: 'SHA-256(ip + ua + date + siteId)',
-                why: 'A one-way hash that rotates every calendar day. Used to estimate bounce rate. Cannot be reversed to identify a person.',
-              },
-              {
-                field: 'Session hash',
-                example: 'SHA-256(ip + ua + siteId)',
-                why: 'A one-way hash stable for the lifetime of a browser session. Used to count unique visitors across date ranges. Cannot be reversed.',
-              },
-              {
-                field: 'Timestamp',
-                example: '2026-04-05 14:32:00 UTC',
-                why: 'To build the traffic trend chart in your dashboard.',
-              },
-            ].map((row) => (
-              <div key={row.field} className="grid sm:grid-cols-[140px_1fr] gap-2 sm:gap-6 p-5 rounded-xl bg-surface-container-lowest border border-border/10">
-                <div>
-                  <p className="text-sm font-bold text-foreground">{row.field}</p>
-                  <code className="text-xs text-on-surface-variant font-mono">{row.example}</code>
-                </div>
-                <p className="text-sm text-on-surface-variant leading-relaxed">{row.why}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 p-5 rounded-xl bg-surface-container border border-border/10">
-            <p className="text-sm text-on-surface-variant leading-relaxed">
-              <strong className="text-foreground">A note on IP addresses:</strong> The visitor's IP is used only to (a) derive country code and (b) compute the hashes above. It is processed entirely in memory during the request and is <strong className="text-foreground">never written to our database or logs</strong>.
+            <h1 className="text-5xl sm:text-7xl font-bold text-white tracking-tight leading-[1.05] mb-6 animate-in fade-in slide-in-from-bottom-4 duration-700 relative z-10">
+              We collect<br />
+              <span className="text-primary">6 data points.</span>
+            </h1>
+            <p className="text-white/55 text-lg max-w-lg leading-relaxed animate-in fade-in duration-700 delay-200 relative z-10">
+              Here's exactly what they are, why we need each one, and what we'll never touch. No surprises. No buried clauses.
             </p>
           </div>
+
+          {/* Meta */}
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm mb-12 animate-in fade-in duration-700 delay-300">
+            <span className="text-white/30">Updated April 5, 2026</span>
+            <Link href="/privacy/visitors" className="flex items-center gap-1.5 text-white/50 hover:text-white transition-colors">
+              Visitor Notice <ExternalLink className="w-3 h-3" />
+            </Link>
+            <Link href="/dpa" className="flex items-center gap-1.5 text-white/50 hover:text-white transition-colors">
+              Data Processing Agreement <ExternalLink className="w-3 h-3" />
+            </Link>
+          </div>
         </div>
 
-        {/* ── What we don't collect ── */}
-        <div id="what-we-dont" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">02</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">What we don't collect</h2>
-          </div>
-
-          <p className="text-on-surface-variant leading-relaxed mb-8">
-            The following data is explicitly never collected, processed, or stored by Altias:
-          </p>
-
-          <div className="grid sm:grid-cols-2 gap-3">
-            {[
-              'Cookies of any kind',
-              'Raw IP addresses',
-              'Names, emails, or user accounts of visitors',
-              'Device fingerprints',
-              'Screen resolution or hardware info',
-              'Mouse movements or click maps',
-              'Cross-site tracking data',
-              'Advertising identifiers',
-              'Browser local or session storage',
-              'Social media profile data',
-            ].map((item) => (
-              <div key={item} className="flex items-center gap-3 px-4 py-3 rounded-lg bg-surface-container-lowest border border-border/10 text-sm text-on-surface-variant">
-                <XCircle className="w-4 h-4 text-on-surface-variant/40 shrink-0" />
+        {/* Data chips strip — inside hero, bottom */}
+        <div className="border-t border-white/10">
+          <div className="max-w-4xl mx-auto px-6 py-5 flex flex-wrap items-center gap-2.5">
+            <span className="text-[10px] font-bold text-white/25 uppercase tracking-widest mr-1">Collected:</span>
+            {['Page URL', 'Referrer', 'Country', 'Visitor hash', 'Session hash', 'Timestamp'].map((item, i) => (
+              <span
+                key={item}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 text-white/70 text-xs font-semibold border border-white/10"
+                style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}
+              >
+                <span className="w-3.5 h-3.5 rounded-full bg-primary flex items-center justify-center text-[8px] font-bold text-white shrink-0">
+                  {i + 1}
+                </span>
                 {item}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── TL;DR commitments ── */}
+      <section className="py-14 border-b border-border/15">
+        <div className="max-w-4xl mx-auto px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-7">The short version</p>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              'No cookies, ever.',
+              'No raw IP addresses stored.',
+              'Only aggregate analytics data.',
+              'Never sold or shared.',
+              'No consent banner needed.',
+              'Delete everything, anytime.',
+            ].map((point) => (
+              <div
+                key={point}
+                className="flex items-start gap-3 px-4 py-4 rounded-xl border border-border/10 bg-surface-container-lowest hover:border-primary/20 transition-colors"
+              >
+                <div className="w-5 h-5 rounded-full bg-primary-container flex items-center justify-center shrink-0 mt-px">
+                  <CheckCircle2 className="w-3 h-3 text-primary" />
+                </div>
+                <span className="text-sm font-semibold text-foreground leading-snug">{point}</span>
               </div>
             ))}
           </div>
         </div>
+      </section>
 
-        {/* ── How we use data ── */}
-        <div id="how-we-use" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">03</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">How we use the data</h2>
+      {/* ── Data manifest table ── */}
+      <section id="collected" className="py-16 border-b border-border/15 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6">
+          <div className="flex items-end justify-between mb-10">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Data manifest</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">What we collect</h2>
+            </div>
+            <span className="text-6xl font-bold text-primary/15 leading-none tabular-nums select-none">6</span>
           </div>
 
-          <div className="space-y-6 text-on-surface-variant leading-relaxed">
-            <p>
-              Data collected through the Altias tracking snippet is used <strong className="text-foreground">exclusively</strong> to populate the analytics dashboard for the website owner who placed the snippet. It is used for no other purpose.
-            </p>
-            <p>
-              Specifically, we use it to compute: unique visitor counts, total pageview counts, bounce rate, top pages by traffic, top referrer domains, geographic distribution by country, and a daily pageview trend chart.
-            </p>
-            <p>
-              We do <strong className="text-foreground">not</strong> sell, rent, lease, share, or otherwise transfer any collected data to third parties — including advertisers, data brokers, or analytics aggregators.
-            </p>
-            <p>
-              We do not use the data to build profiles of individual visitors or to serve targeted advertising of any kind.
-            </p>
+          {/* Table */}
+          <div className="rounded-xl border border-border/15 overflow-hidden">
+            <div className="hidden sm:grid grid-cols-[160px_1fr_1.6fr] bg-surface-container px-5 py-3 border-b border-border/15">
+              {['Field', 'Example value', 'Why we need it'].map((h) => (
+                <span key={h} className="text-xs font-bold uppercase tracking-widest text-on-surface-variant">{h}</span>
+              ))}
+            </div>
+            {dataPoints.map((row, i) => (
+              <div
+                key={row.field}
+                className={`sm:grid sm:grid-cols-[160px_1fr_1.6fr] px-5 py-4 border-b border-border/10 last:border-0 gap-4 items-start ${i % 2 === 0 ? 'bg-background' : 'bg-surface-container-lowest'}`}
+              >
+                <span className="block font-bold text-foreground text-sm mb-1 sm:mb-0 sm:pt-0.5">{row.field}</span>
+                <code className="block font-mono text-xs text-primary bg-primary-container/60 px-2 py-1 rounded w-fit mb-2 sm:mb-0">
+                  {row.example}
+                </code>
+                <span className="block text-sm text-on-surface-variant leading-relaxed">{row.why}</span>
+              </div>
+            ))}
           </div>
 
-          <div className="mt-8 p-5 rounded-xl bg-surface-container border border-border/10">
+          {/* IP callout */}
+          <div className="mt-5 border-l-[3px] border-primary/50 pl-4 py-1">
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              <strong className="text-foreground">Legal basis (GDPR Art. 6):</strong> Processing is based on our legitimate interest (Art. 6(1)(f)) in providing a functional analytics service to our customers. Because no personal data is collected, the impact on data subjects is negligible and no consent is required for the tracking script itself.
+              <strong className="text-foreground">On IP addresses:</strong> Used in-memory to derive country and compute the two hashes. Never written to our database or server logs.
             </p>
           </div>
         </div>
+      </section>
 
-        {/* ── Retention ── */}
-        <div id="retention" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">04</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">Data retention</h2>
+      {/* ── What we DON'T collect — primary accent, full-bleed ── */}
+      <section id="not-collected" className="bg-primary scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6 py-16 sm:py-20">
+          <p className="text-primary-foreground/50 text-xs font-bold uppercase tracking-widest mb-4">Never. Not once.</p>
+          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-primary-foreground mb-10 leading-tight">
+            What we'll never<br className="hidden sm:block" /> know about you.
+          </h2>
+          <div className="grid sm:grid-cols-2 gap-2">
+            {[
+              'Your IP address',
+              'Cookies of any kind',
+              'Your name or email',
+              'Device fingerprints',
+              'Screen size or hardware',
+              'Mouse movements or clicks',
+              'Cross-site tracking',
+              'Advertising identifiers',
+              'Browser storage data',
+              'Social media profiles',
+            ].map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-primary-foreground/70 border border-primary-foreground/10"
+                style={{ backgroundColor: 'rgba(0,0,0,0.15)' }}
+              >
+                <XCircle className="w-4 h-4 text-primary-foreground/35 shrink-0" />
+                <span className="line-through decoration-primary-foreground/30">{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── How we use it ── */}
+      <section id="usage" className="py-16 border-b border-border/15 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Purpose</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-10">How we use the data</h2>
+
+          {/* Pull quote */}
+          <blockquote className="text-2xl sm:text-3xl font-bold text-foreground border-l-4 border-primary pl-6 mb-10 leading-snug">
+            It powers your dashboard.<br />
+            <span className="text-on-surface-variant font-normal text-xl">That's all.</span>
+          </blockquote>
+
+          <div className="space-y-4 text-on-surface-variant leading-relaxed">
+            <p>
+              Data collected through the Altias snippet is used <strong className="text-foreground">exclusively</strong> to
+              populate the analytics dashboard for the website owner who placed the snippet. It is used for no other purpose.
+            </p>
+            <p>
+              Specifically: unique visitor counts, total pageviews, bounce rate, top pages, top referrers, geographic
+              breakdown by country, and a daily pageview trend chart.
+            </p>
+            <p>
+              We do <strong className="text-foreground">not</strong> sell, rent, share, or transfer any data to third
+              parties — including advertisers, data brokers, or analytics aggregators. We do not profile visitors or
+              serve targeted advertising.
+            </p>
           </div>
 
-          <div className="space-y-6 text-on-surface-variant leading-relaxed">
-            <p>
-              Pageview records are retained indefinitely for active sites so that you can view historical trends at any time. Records are tied to a <strong className="text-foreground">site ID</strong>, not to an individual person.
-            </p>
-            <p>
-              When you delete a site from your Altias dashboard, <strong className="text-foreground">all pageview records for that site are permanently deleted</strong> from our database immediately. There are no backups that retain deleted site data after 30 days.
-            </p>
-            <p>
-              When you delete your Altias account, all sites and their associated pageview data are deleted along with it.
+          <div className="mt-8 px-5 py-4 rounded-xl bg-surface-container-lowest border border-border/10 border-l-[3px] border-l-primary/40">
+            <p className="text-sm text-on-surface-variant leading-relaxed">
+              <strong className="text-foreground">GDPR Art. 6 basis:</strong> Legitimate interest (Art. 6(1)(f)). Because
+              no personal data is collected, the impact on data subjects is negligible and no consent is required for
+              the tracking script itself.
             </p>
           </div>
         </div>
+      </section>
 
-        {/* ── Your rights ── */}
-        <div id="your-rights" className="pt-16 pb-14 border-b border-border/15 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">05</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">Your rights</h2>
+      {/* ── Retention — timeline ── */}
+      <section id="retention" className="py-16 bg-surface-container-lowest border-b border-border/15 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">How long we keep it</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-12">Data retention</h2>
+
+          <div className="space-y-0">
+            {[
+              {
+                state: 'Active site',
+                desc: 'Pageview records are retained indefinitely so you can view historical trends. Records are linked to a site ID — never to a person.',
+                badge: null,
+              },
+              {
+                state: 'You delete a site',
+                desc: 'All pageview records for that site are permanently removed from our database immediately.',
+                badge: 'Instant, no grace period',
+              },
+              {
+                state: 'You delete your account',
+                desc: 'All sites and their associated records are deleted with your account. No backup retains your data after deletion.',
+                badge: 'Everything, permanently',
+              },
+            ].map((item, i) => (
+              <div key={item.state} className="flex gap-5 sm:gap-8">
+                {/* Connector */}
+                <div className="flex flex-col items-center shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-primary-container border-2 border-primary/25 flex items-center justify-center text-xs font-bold text-primary">
+                    {i + 1}
+                  </div>
+                  {i < 2 && <div className="w-px flex-1 bg-gradient-to-b from-primary/20 to-transparent my-1.5 min-h-[2rem]" />}
+                </div>
+                {/* Body */}
+                <div className={`pb-10 ${i === 2 ? 'pb-0' : ''}`}>
+                  <p className="font-bold text-foreground mb-1">{item.state}</p>
+                  <p className="text-sm text-on-surface-variant leading-relaxed mb-2">{item.desc}</p>
+                  {item.badge && (
+                    <span className="inline-block text-xs font-bold text-primary bg-primary-container px-3 py-1 rounded-full">
+                      {item.badge}
+                    </span>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <p className="text-on-surface-variant leading-relaxed mb-8">
-            Under GDPR, CCPA, and similar privacy regulations, you have the following rights regarding any personal data we hold about you (as an Altias account holder):
+      {/* ── Your rights ── */}
+      <section id="rights" className="py-16 border-b border-border/15 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6">
+          <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">GDPR &amp; CCPA</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">Your rights</h2>
+          <p className="text-on-surface-variant mb-10 max-w-xl">
+            As an Altias account holder, these rights apply to the personal data we hold about you: email, hashed password, and site list.
           </p>
 
-          <div className="space-y-3">
+          <div className="space-y-2">
             {[
               {
                 right: 'Right of access',
-                desc: 'You can request a copy of all personal data we hold about your Altias account (email, hashed password, site list).',
+                desc: 'Request a copy of all personal data we hold about your Altias account.',
               },
               {
                 right: 'Right to erasure',
-                desc: 'You can delete your account at any time from your dashboard settings. All associated data is removed immediately.',
+                desc: 'Delete your account at any time from dashboard settings. All associated data removed immediately.',
               },
               {
                 right: 'Right to rectification',
-                desc: 'You can update your account details (email) from your account settings.',
+                desc: 'Update your account details (email) from your account settings at any time.',
               },
               {
                 right: 'Right to object',
-                desc: 'You can object to processing at any time by deleting your account or contacting us directly.',
+                desc: 'Object to processing by deleting your account or contacting us directly.',
               },
               {
-                right: 'Right to data portability',
-                desc: 'Contact us and we will provide an export of your site analytics data in CSV format.',
+                right: 'Right to portability',
+                desc: 'Contact us for a CSV export of your site analytics data.',
               },
             ].map((item) => (
-              <div key={item.right} className="p-5 rounded-xl bg-surface-container-lowest border border-border/10">
-                <p className="text-sm font-bold text-foreground mb-1">{item.right}</p>
-                <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
+              <div
+                key={item.right}
+                className="flex items-start gap-4 p-5 rounded-xl bg-surface-container-lowest border border-border/10 hover:border-primary/25 transition-colors group"
+              >
+                <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-1 group-hover:translate-x-0.5 transition-transform" />
+                <div>
+                  <p className="font-bold text-foreground text-sm mb-0.5">{item.right}</p>
+                  <p className="text-sm text-on-surface-variant leading-relaxed">{item.desc}</p>
+                </div>
               </div>
             ))}
           </div>
 
-          <p className="mt-8 text-sm text-on-surface-variant leading-relaxed">
-            <strong className="text-foreground">Note on visitors to tracked sites:</strong> Because visitor tracking uses irreversible hashes and we never store personal identifiers, it is technically impossible to look up, export, or delete records for a specific visitor. This is by design — it means there is no personal data to exercise rights over.
-          </p>
-        </div>
-
-        {/* ── Contact ── */}
-        <div id="contact" className="pt-16 scroll-mt-20">
-          <div className="flex items-baseline gap-5 mb-8">
-            <span className="text-5xl font-bold text-primary/20 tabular-nums leading-none select-none">06</span>
-            <h2 className="text-2xl font-bold tracking-tight text-foreground">Contact</h2>
+          <div className="mt-6 p-4 rounded-xl bg-surface-container border border-border/10 text-sm text-on-surface-variant leading-relaxed">
+            <strong className="text-foreground">Visitors to tracked sites:</strong> Because tracking uses irreversible hashes
+            and we never store personal identifiers, there is no personal data to exercise rights over. This is by design.
           </div>
-
-          <p className="text-on-surface-variant leading-relaxed mb-8">
-            If you have any questions about this privacy policy, want to exercise your rights, or want to report a privacy concern, please reach out:
-          </p>
-
-          <div className="flex items-center gap-4 p-5 rounded-xl bg-surface-container-lowest border border-border/10">
-            <div className="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center shrink-0">
-              <Mail className="w-5 h-5 text-primary" />
-            </div>
-            <div>
-              <p className="text-sm font-bold text-foreground">Email</p>
-              <a href="mailto:privacy@altias.app" className="text-sm text-primary hover:text-primary-dim transition-colors font-mono">
-                privacy@altias.app
-              </a>
-            </div>
-          </div>
-
-          <p className="mt-8 text-sm text-on-surface-variant leading-relaxed">
-            We aim to respond to all privacy-related inquiries within <strong className="text-foreground">72 hours</strong>. If you are unsatisfied with our response, you have the right to lodge a complaint with your local data protection authority.
-          </p>
         </div>
+      </section>
 
-      </main>
+      {/* ── Contact ── */}
+      <section id="contact" className="py-28 scroll-mt-20">
+        <div className="max-w-4xl mx-auto px-6 flex flex-col items-center text-center gap-5">
+          <div className="w-14 h-14 rounded-2xl bg-primary-container flex items-center justify-center mb-2">
+            <Mail className="w-6 h-6 text-primary" />
+          </div>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">Questions?</h2>
+          <p className="text-on-surface-variant max-w-sm leading-relaxed">
+            About this policy, exercising your rights, or reporting a privacy concern — reach us directly.
+          </p>
+          <a
+            href="mailto:privacy@altias.app"
+            className="text-xl sm:text-2xl font-bold text-primary hover:text-primary-dim transition-colors font-mono tracking-tight mt-2"
+          >
+            privacy@altias.app
+          </a>
+          <p className="text-sm text-on-surface-variant">We respond within 72 hours.</p>
+        </div>
+      </section>
 
-      {/* Footer */}
+      {/* ── Footer ── */}
       <footer className="border-t border-surface-container py-8 px-6">
-        <div className="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2.5 text-on-surface-variant hover:text-foreground transition-colors">
             <svg viewBox="0 0 24 24" fill="none" className="w-4 h-4 text-primary" stroke="currentColor" strokeWidth="2.5">
               <path strokeLinecap="round" strokeLinejoin="round" d="M3 3v18h18M7 16l4-4 4 4 4-8" />
