@@ -76,9 +76,10 @@ export default async function SharePage({
   })
 
   const stats = {
-    pageviews:    s.total_views     ?? 0,
-    visitors:     s.unique_visitors ?? 0,
-    bounceRate:   s.bounce_rate     ?? 0,
+    pageviews:    s.total_views          ?? 0,
+    visitors:     s.unique_visitors      ?? 0,
+    bounceRate:   s.bounce_rate          ?? 0,
+    avgDuration:  s.avg_duration_seconds ?? 0,
     chartData:    Array.from(chartMap.entries()).map(([date, v]) => ({ date, ...v })),
     topPages:     s.top_pages       ?? [],
     sources:      s.top_referrers   ?? [],

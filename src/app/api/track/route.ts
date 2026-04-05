@@ -82,7 +82,7 @@ export async function POST(req: Request) {
 
     const db = createServiceClient()
 
-    const { error } = await db.from('pageviews').insert({
+    const { data: row, error } = await db.from('pageviews').insert({
       site_id: siteId,
       url,
       referrer,
@@ -93,14 +93,14 @@ export async function POST(req: Request) {
       os,
       device_type,
       ...utm,
-    })
+    }).select('id').single()
 
     if (error) {
       console.error('Supabase error:', error)
       return NextResponse.json({ error: 'DB Error' }, { status: 500 })
     }
 
-    return new NextResponse(JSON.stringify({ success: true }), {
+    return new NextResponse(JSON.stringify({ success: true, id: row?.id ?? null }), {
       headers: {
         'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json',

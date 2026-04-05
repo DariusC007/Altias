@@ -36,6 +36,14 @@ const EVENT_COLORS = [
   'rgb(34, 197, 94)',
 ]
 
+function formatDuration(seconds: number): string {
+  if (!seconds || seconds < 1) return '—'
+  const m = Math.floor(seconds / 60)
+  const s = seconds % 60
+  if (m === 0) return `${s}s`
+  return `${m}m ${s}s`
+}
+
 function formatTimeAgo(iso: string): string {
   const diff = Date.now() - new Date(iso).getTime()
   const minutes = Math.floor(diff / 60_000)
@@ -378,11 +386,12 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
       ) : (
         <>
           {/* Metric cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
             {[
               { label: 'Total Pageviews', value: stats.pageviews ?? 0 },
               { label: 'Unique Visitors', value: stats.visitors ?? 0 },
               { label: 'Bounce Rate', value: `${stats.bounceRate ?? 0}%` },
+              { label: 'Avg. Time on Page', value: formatDuration(stats.avgDuration ?? 0) },
             ].map(metric => (
               <div
                 key={metric.label}

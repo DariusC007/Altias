@@ -22,6 +22,7 @@
   if (/bot|crawler|spider|crawling|prerender|lighthouse/i.test(ua)) return;
 
   var eventApiUrl = apiUrl.replace('/api/track', '/api/event');
+  var durationApiUrl = apiUrl.replace('/api/track', '/api/duration');
 
   var payload = {
     siteId: siteId,
@@ -32,16 +33,30 @@
     screenWidth: w.screen.width
   };
 
+  // Use fetch so we can get the pageview ID back for duration tracking
+  var pvId = null;
+  var startTime = Date.now();
+
   try {
-    if (navigator.sendBeacon) {
-      navigator.sendBeacon(apiUrl, JSON.stringify(payload));
-    } else {
-      var xhr = new XMLHttpRequest();
-      xhr.open('POST', apiUrl, true);
-      xhr.setRequestHeader('Content-Type', 'text/plain');
-      xhr.send(JSON.stringify(payload));
-    }
-  } catch (e) {}
+    fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(payload)
+    }).then(function(res) {
+      return res.json();
+    }).then(function(data) {
+      pvId = data.id || null;
+    }).catch(function() {});
+  } catch(e) {}
+
+  // Send duration on page unload
+  w.addEventListener('pagehide', function() {
+    if (!pvId) return;
+    var duration = Math.round((Date.now() - startTime) / 1000);
+    if (duration < 1) return;
+    var blob = new Blob([JSON.stringify({ id: pvId, duration: duration })], { type: 'text/plain' });
+    try { navigator.sendBeacon(durationApiUrl, blob); } catch(e) {}
+  });
 
   // Custom event tracking API
   // Usage: altias('event', 'signup')

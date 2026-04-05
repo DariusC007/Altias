@@ -54,6 +54,7 @@ export type Database = {
           browser: string | null
           country: string | null
           device_type: string | null
+          duration_seconds: number | null
           id: string
           os: string | null
           referrer: string | null
@@ -72,6 +73,7 @@ export type Database = {
           browser?: string | null
           country?: string | null
           device_type?: string | null
+          duration_seconds?: number | null
           id?: string
           os?: string | null
           referrer?: string | null
@@ -90,6 +92,7 @@ export type Database = {
           browser?: string | null
           country?: string | null
           device_type?: string | null
+          duration_seconds?: number | null
           id?: string
           os?: string | null
           referrer?: string | null
