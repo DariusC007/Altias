@@ -65,7 +65,7 @@ export default function LandingPage() {
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
-                  href="/login"
+                  href="/demo"
                   className="text-white/70 px-7 py-3.5 rounded-xl font-semibold transition-all duration-200 flex items-center justify-center border"
                   style={{ borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'rgba(255,255,255,0.05)' }}
                 >
@@ -74,82 +74,156 @@ export default function LandingPage() {
               </div>
             </div>
 
-            {/* Right: Dashboard mockup */}
+            {/* Right: Dashboard mockup — faithful to real AnalyticsDashboard */}
             <div className="relative animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 lg:translate-y-4">
               <div className="absolute inset-0 bg-primary/12 blur-3xl rounded-3xl scale-90" />
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'hsl(200 15% 12%)' }}>
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border" style={{ borderColor: 'rgba(255,255,255,0.1)', backgroundColor: 'hsl(200 15% 11%)' }}>
+
                 {/* Browser chrome */}
-                <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)', backgroundColor: 'hsl(200 15% 10%)' }}>
+                <div className="flex items-center gap-2 px-4 py-2.5 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)', backgroundColor: 'hsl(200 15% 9%)' }}>
                   <div className="flex gap-1.5">
-                    {[0,1,2].map(i => <div key={i} className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />)}
+                    {[0,1,2].map(i => <div key={i} className="w-2 h-2 rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }} />)}
                   </div>
-                  <div className="ml-3 h-5 rounded font-mono text-[10px] flex items-center px-2 flex-1 max-w-[180px]" style={{ backgroundColor: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.3)' }}>
-                    altias.vercel.app/dashboard
+                  <div className="ml-2 h-4 rounded font-mono text-[9px] flex items-center px-2 flex-1 max-w-[190px]" style={{ backgroundColor: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.28)' }}>
+                    altias.vercel.app/dashboard/…
                   </div>
                 </div>
 
-                {/* Dashboard content */}
-                <div className="p-5">
-                  {/* Tab bar */}
-                  <div className="flex items-center gap-5 mb-4 pb-3 border-b" style={{ borderColor: 'rgba(255,255,255,0.07)' }}>
-                    <span className="text-sm font-semibold text-white">Overview</span>
-                    <span className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>Acquisition</span>
-                    <span className="text-xs" style={{ color: 'rgba(255,255,255,0.3)' }}>Behavior</span>
-                    <span className="ml-auto text-xs font-mono" style={{ color: 'rgba(255,255,255,0.25)' }}>Last 30 days</span>
+                {/* Main content */}
+                <div className="p-3">
+
+                  {/* Site header: name + domain + live + range + buttons */}
+                  <div className="flex items-center justify-between mb-3 gap-2">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="text-[11px] font-bold text-white truncate">my-blog.com</span>
+                      <span className="text-[8px] font-mono px-1.5 py-0.5 rounded shrink-0" style={{ backgroundColor: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.38)' }}>myblog.com</span>
+                      <span className="text-[8px] font-semibold shrink-0 flex items-center gap-0.5" style={{ color: 'rgb(52,211,153)' }}>
+                        <span className="w-1 h-1 rounded-full inline-block animate-pulse" style={{ backgroundColor: 'rgb(52,211,153)' }} />
+                        Live
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <div className="flex items-center p-0.5 rounded-lg gap-0.5" style={{ backgroundColor: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.07)' }}>
+                        {['1d','7d','30d','12m'].map((r,i) => (
+                          <span key={r} className="px-1.5 py-0.5 rounded text-[8px] font-bold" style={i===2 ? { backgroundColor:'rgba(255,255,255,0.11)', color:'rgba(255,255,255,0.85)' } : { color:'rgba(255,255,255,0.28)' }}>{r}</span>
+                        ))}
+                      </div>
+                      <span className="px-1.5 py-0.5 rounded text-[8px] font-bold" style={{ backgroundColor:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.07)', color:'rgba(255,255,255,0.32)' }}>
+                        ● Realtime
+                      </span>
+                    </div>
                   </div>
 
-                  {/* Stat cards */}
-                  <div className="grid grid-cols-3 gap-2.5 mb-4">
+                  {/* 4 Metric cards with gradient top borders */}
+                  <div className="grid grid-cols-4 gap-1.5 mb-3">
                     {[
-                      { label: 'Visitors',  val: '24,592', delta: '+14.5%', up: true  },
-                      { label: 'Pageviews', val: '81,204', delta: '+8.2%',  up: true  },
-                      { label: 'Bounce',    val: '42.1%',  delta: '−3.1%',  up: false },
-                    ].map((s) => (
-                      <div key={s.label} className="rounded-xl p-3" style={{ backgroundColor: 'rgba(255,255,255,0.06)' }}>
-                        <p className="text-[9px] font-bold uppercase tracking-widest mb-1.5" style={{ color: 'rgba(255,255,255,0.3)' }}>{s.label}</p>
-                        <p className="text-lg font-bold text-white leading-none mb-1">{s.val}</p>
-                        <p className={`text-[10px] font-semibold ${s.up ? 'text-emerald-400' : 'text-sky-400'}`}>{s.delta}</p>
+                      { label:'Page Views',  val:'24,592', grad:'linear-gradient(90deg,rgb(77,68,227),rgba(139,92,246,0.6))' },
+                      { label:'Visitors',    val:'8,341',  grad:'linear-gradient(90deg,rgb(16,185,129),rgba(20,184,166,0.6))' },
+                      { label:'Bounce Rate', val:'42.1%',  grad:'linear-gradient(90deg,rgb(245,158,11),rgba(251,146,60,0.6))' },
+                      { label:'Avg. Time',   val:'2m 14s', grad:'linear-gradient(90deg,rgb(14,165,233),rgba(34,211,238,0.6))' },
+                    ].map(m => (
+                      <div key={m.label} className="rounded-xl p-2.5 relative overflow-hidden" style={{ backgroundColor:'rgba(255,255,255,0.05)', border:'1px solid rgba(255,255,255,0.07)' }}>
+                        <div className="absolute top-0 left-0 right-0 h-[2px]" style={{ background: m.grad }} />
+                        <p className="text-[6.5px] font-bold uppercase tracking-widest mb-1.5 leading-none" style={{ color:'rgba(255,255,255,0.32)' }}>{m.label}</p>
+                        <p className="text-[13px] font-mono font-bold text-white leading-none tabular-nums">{m.val}</p>
                       </div>
                     ))}
                   </div>
 
-                  {/* Chart */}
-                  <div className="rounded-xl overflow-hidden relative h-[72px] flex items-end gap-[2px] p-2" style={{ backgroundColor: 'rgba(255,255,255,0.04)' }}>
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent" />
-                    {[28,45,32,60,50,72,65,88,78,92,82,100,90,96,84,98,88,94].map((h,i) => (
-                      <div key={i} className="flex-1 bg-primary/55 rounded-t-[2px] relative z-10" style={{ height: `${h}%` }} />
+                  {/* Tab bar: overview / campaigns / events */}
+                  <div className="flex items-center border-b mb-2.5" style={{ borderColor:'rgba(255,255,255,0.08)' }}>
+                    {(['overview','campaigns','events'] as const).map((tab,i) => (
+                      <span key={tab} className="relative px-2.5 py-1.5 text-[9px] font-semibold capitalize" style={{ color: i===0 ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.28)' }}>
+                        {tab}
+                        {i===0 && <span className="absolute bottom-0 left-0 right-0 h-[1.5px] rounded-t-full" style={{ backgroundColor:'rgb(77,68,227)' }} />}
+                      </span>
                     ))}
                   </div>
 
-                  {/* Bottom tables */}
-                  <div className="grid grid-cols-2 gap-4 mt-4">
-                    <div>
-                      <p className="text-[9px] font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(255,255,255,0.25)' }}>Top Pages</p>
-                      {[
-                        { page: '/blog', views: '4.1k' },
-                        { page: '/docs', views: '2.3k' },
-                        { page: '/pricing', views: '1.8k' },
-                      ].map(({ page, views }) => (
-                        <div key={page} className="flex justify-between py-[5px] border-b last:border-0" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-                          <span className="text-[10px] font-mono truncate" style={{ color: 'rgba(255,255,255,0.5)' }}>{page}</span>
-                          <span className="text-[10px] font-semibold shrink-0 ml-2" style={{ color: 'rgba(255,255,255,0.3)' }}>{views}</span>
-                        </div>
-                      ))}
+                  {/* Traffic Trend card — dual area chart */}
+                  <div className="rounded-xl mb-2 overflow-hidden" style={{ backgroundColor:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.07)' }}>
+                    <div className="px-3 pt-2 pb-1.5 border-b flex items-center justify-between" style={{ borderColor:'rgba(255,255,255,0.06)' }}>
+                      <span className="text-[7px] font-bold uppercase tracking-widest" style={{ color:'rgba(255,255,255,0.28)' }}>Traffic Trend</span>
+                      <div className="flex items-center gap-2.5">
+                        {[['rgb(77,68,227)','Views'],['rgb(16,185,129)','Visitors']].map(([c,l]) => (
+                          <span key={l} className="flex items-center gap-1 text-[7.5px]" style={{ color:'rgba(255,255,255,0.38)' }}>
+                            <span className="w-1.5 h-1.5 rounded-full inline-block shrink-0" style={{ backgroundColor: c }} />{l}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-[9px] font-bold uppercase tracking-widest mb-2" style={{ color: 'rgba(255,255,255,0.25)' }}>Referrers</p>
-                      {[
-                        { ref: 'google.com',  views: '8.3k' },
-                        { ref: 'twitter.com', views: '1.2k' },
-                        { ref: 'direct',      views: '0.9k' },
-                      ].map(({ ref, views }) => (
-                        <div key={ref} className="flex justify-between py-[5px] border-b last:border-0" style={{ borderColor: 'rgba(255,255,255,0.05)' }}>
-                          <span className="text-[10px] font-mono truncate" style={{ color: 'rgba(255,255,255,0.5)' }}>{ref}</span>
-                          <span className="text-[10px] font-semibold shrink-0 ml-2" style={{ color: 'rgba(255,255,255,0.3)' }}>{views}</span>
-                        </div>
-                      ))}
+                    <div className="px-2 py-2" style={{ height:'60px' }}>
+                      <svg viewBox="0 0 280 38" className="w-full h-full" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="mpv2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="rgb(77,68,227)" stopOpacity="0.2" />
+                            <stop offset="100%" stopColor="rgb(77,68,227)" stopOpacity="0" />
+                          </linearGradient>
+                          <linearGradient id="mvis2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="rgb(16,185,129)" stopOpacity="0.15" />
+                            <stop offset="100%" stopColor="rgb(16,185,129)" stopOpacity="0" />
+                          </linearGradient>
+                        </defs>
+                        <path d="M0,35 C20,33 35,30 55,22 C75,14 90,26 110,18 C130,10 145,14 165,7 C185,0 200,5 220,3 C240,1 260,4 280,2 L280,38 L0,38 Z" fill="url(#mpv2)" />
+                        <path d="M0,35 C20,33 35,30 55,22 C75,14 90,26 110,18 C130,10 145,14 165,7 C185,0 200,5 220,3 C240,1 260,4 280,2" stroke="rgb(77,68,227)" strokeWidth="1.5" fill="none" />
+                        <path d="M0,36 C20,35 35,33 55,28 C75,23 90,31 110,26 C130,21 145,24 165,17 C185,10 200,15 220,11 C240,7 260,10 280,8 L280,38 L0,38 Z" fill="url(#mvis2)" />
+                        <path d="M0,36 C20,35 35,33 55,28 C75,23 90,31 110,26 C130,21 145,24 165,17 C185,10 200,15 220,11 C240,7 260,10 280,8" stroke="rgb(16,185,129)" strokeWidth="1.5" fill="none" />
+                      </svg>
                     </div>
                   </div>
+
+                  {/* Row 1: Top Pages / Traffic Sources / Countries */}
+                  <div className="grid grid-cols-3 gap-1.5 mb-1.5">
+                    {[
+                      { title:'Top Pages',    rows:['/blog/intro','/docs/start','/pricing'],  vals:[412,234,187], color:'rgb(77,68,227)' },
+                      { title:'Sources',      rows:['google.com','twitter.com','Direct'],      vals:[831,203,156], color:'rgb(16,185,129)' },
+                      { title:'Countries',    rows:['United States','Germany','France'],       vals:[512,198,143], color:'rgb(245,158,11)' },
+                    ].map(({ title, rows, vals, color }) => (
+                      <div key={title} className="rounded-xl overflow-hidden" style={{ backgroundColor:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.07)' }}>
+                        <div className="px-2.5 pt-2 pb-1.5 border-b" style={{ borderColor:'rgba(255,255,255,0.06)' }}>
+                          <span className="text-[6.5px] font-bold uppercase tracking-widest" style={{ color:'rgba(255,255,255,0.28)' }}>{title}</span>
+                        </div>
+                        <div className="px-2.5 py-1.5 space-y-[5px]">
+                          {rows.map((row,i) => (
+                            <div key={row} className="flex items-center gap-1.5">
+                              <span className="text-[7.5px] truncate flex-1 font-medium" style={{ color:'rgba(255,255,255,0.58)' }}>{row}</span>
+                              <div className="h-[3px] w-8 rounded-full overflow-hidden shrink-0" style={{ backgroundColor:'rgba(255,255,255,0.07)' }}>
+                                <div className="h-full rounded-full" style={{ width:`${Math.round((vals[i]/vals[0])*100)}%`, backgroundColor:color }} />
+                              </div>
+                              <span className="text-[7px] font-mono font-bold tabular-nums" style={{ color:'rgba(255,255,255,0.35)', minWidth:'18px', textAlign:'right' }}>{vals[i]}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Row 2: Browsers / OS / Devices */}
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                      { title:'Browsers', rows:['Chrome','Safari','Firefox'], vals:[621,298,84],  color:'rgb(77,68,227)' },
+                      { title:'OS',       rows:['macOS','Windows','Android'], vals:[445,312,201], color:'rgb(14,165,233)' },
+                      { title:'Devices',  rows:['Desktop','Mobile','Tablet'], vals:[589,342,72],  color:'rgb(16,185,129)' },
+                    ].map(({ title, rows, vals, color }) => (
+                      <div key={title} className="rounded-xl overflow-hidden" style={{ backgroundColor:'rgba(255,255,255,0.03)', border:'1px solid rgba(255,255,255,0.07)' }}>
+                        <div className="px-2.5 pt-2 pb-1.5 border-b" style={{ borderColor:'rgba(255,255,255,0.06)' }}>
+                          <span className="text-[6.5px] font-bold uppercase tracking-widest" style={{ color:'rgba(255,255,255,0.28)' }}>{title}</span>
+                        </div>
+                        <div className="px-2.5 py-1.5 space-y-[5px]">
+                          {rows.map((row,i) => (
+                            <div key={row} className="flex items-center gap-1.5">
+                              <span className="text-[7.5px] truncate flex-1 font-medium" style={{ color:'rgba(255,255,255,0.58)' }}>{row}</span>
+                              <div className="h-[3px] w-8 rounded-full overflow-hidden shrink-0" style={{ backgroundColor:'rgba(255,255,255,0.07)' }}>
+                                <div className="h-full rounded-full" style={{ width:`${Math.round((vals[i]/vals[0])*100)}%`, backgroundColor:color }} />
+                              </div>
+                              <span className="text-[7px] font-mono font-bold tabular-nums" style={{ color:'rgba(255,255,255,0.35)', minWidth:'18px', textAlign:'right' }}>{vals[i]}</span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
                 </div>
               </div>
             </div>
@@ -392,6 +466,8 @@ export default function LandingPage() {
                 { href: '/privacy',          label: 'Privacy' },
                 { href: '/privacy/visitors', label: 'Visitor Notice' },
                 { href: '/dpa',              label: 'DPA' },
+                { href: '/tos',              label: 'Terms' },
+                { href: '/refund-policy',    label: 'Refund Policy' },
               ].map(({ href, label }) => (
                 <Link key={href} href={href} className="text-xs transition-colors hover:opacity-70" style={{ color: 'rgba(255,255,255,0.35)' }}>
                   {label}

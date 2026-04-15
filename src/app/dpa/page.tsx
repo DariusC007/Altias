@@ -329,6 +329,7 @@ export default function DpaPage() {
           <div className="flex items-center gap-5">
             <Link href="/privacy" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Privacy Policy</Link>
             <Link href="/privacy/visitors" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Visitor Notice</Link>
+            <Link href="/tos" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Terms</Link>
           </div>
         </div>
       </footer>

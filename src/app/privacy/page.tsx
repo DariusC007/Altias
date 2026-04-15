@@ -132,7 +132,7 @@ export default function PrivacyPage() {
         <div className="border-t border-white/10">
           <div className="max-w-4xl mx-auto px-6 py-5 flex flex-wrap items-center gap-2.5">
             <span className="text-[10px] font-bold text-white/25 uppercase tracking-widest mr-1">Collected:</span>
-            {['Page URL', 'Referrer', 'Country', 'Visitor hash', 'Session hash', 'Timestamp'].map((item, i) => (
+            {['Page URL', 'Referrer', 'Country', 'Visitor hash', 'Session hash', 'Timestamp'].map((item, i: number) => (
               <span
                 key={item}
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/8 text-white/70 text-xs font-semibold border border-white/10"
@@ -154,7 +154,7 @@ export default function PrivacyPage() {
           <p className="text-xs font-bold uppercase tracking-widest text-primary mb-7">The short version</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {[
-              'No cookies, ever.',
+              'No tracking cookies, ever.',
               'No raw IP addresses stored.',
               'Only aggregate analytics data.',
               'Never sold or shared.',
@@ -212,6 +212,16 @@ export default function PrivacyPage() {
             <p className="text-sm text-on-surface-variant leading-relaxed">
               <strong className="text-foreground">On IP addresses:</strong> Used in-memory to derive country and compute the two hashes. Never written to our database or server logs.
             </p>
+          </div>
+
+          {/* Auth & billing callout */}
+          <div className="mt-4 space-y-3">
+            <div className="px-4 py-4 rounded-xl bg-surface-container-lowest border border-border/10 text-sm text-on-surface-variant leading-relaxed">
+              <strong className="text-foreground">Account &amp; session data:</strong> When you log in to the Altias dashboard, a strictly-necessary session cookie is set to keep you authenticated. This cookie contains no tracking data and is never used for advertising or analytics. It expires when you sign out or after 7 days of inactivity.
+            </div>
+            <div className="px-4 py-4 rounded-xl bg-surface-container-lowest border border-border/10 text-sm text-on-surface-variant leading-relaxed">
+              <strong className="text-foreground">Payment data:</strong> Billing is handled entirely by <strong className="text-foreground">Stripe</strong>. Altias never sees or stores your card details. When you subscribe, Stripe collects and processes your payment information under their own <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Privacy Policy</a>. We receive only a customer ID and subscription status from Stripe.
+            </div>
           </div>
         </div>
       </section>
@@ -420,6 +430,8 @@ export default function PrivacyPage() {
           <div className="flex items-center gap-5">
             <Link href="/privacy/visitors" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Visitor Notice</Link>
             <Link href="/dpa" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">DPA</Link>
+            <Link href="/tos" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Terms</Link>
+            <Link href="/refund-policy" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Refund Policy</Link>
             <Link href="/login" className="text-xs text-on-surface-variant hover:text-foreground transition-colors">Log in</Link>
           </div>
         </div>

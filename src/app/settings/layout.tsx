@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Sidebar from '@/components/Sidebar'
+import { getSubscription, isSubscriptionActive } from '@/lib/subscriptions'
 
 export default async function SettingsLayout({ children }: { children: React.ReactNode }) {
   const supabase = createClient()
@@ -8,6 +9,11 @@ export default async function SettingsLayout({ children }: { children: React.Rea
 
   if (!user) {
     redirect('/login')
+  }
+
+  const subscription = await getSubscription(user.id)
+  if (!isSubscriptionActive(subscription)) {
+    redirect('/billing')
   }
 
   return (

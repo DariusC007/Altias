@@ -9,14 +9,13 @@ const navItems = [
   { href: '/dashboard/sites', label: 'Sites', icon: 'globe' },
   { href: '/settings', label: 'Settings', icon: 'tune' },
   { href: '/account', label: 'Account', icon: 'manage_accounts' },
-  { href: '#', label: 'Billing', icon: 'credit_card' },
+  { href: '/billing', label: 'Billing', icon: 'credit_card' },
 ]
 
 export default function Sidebar() {
   const pathname = usePathname()
 
   function isActive(item: typeof navItems[0]) {
-    if (item.href === '#') return false
     // Dashboard: exact match only
     if (item.href === '/dashboard') return pathname === '/dashboard'
     // Sites: active for /dashboard/sites AND all per-site analytics routes
@@ -73,13 +72,6 @@ export default function Sidebar() {
       <div className="px-3 pb-4 space-y-2">
         <div className="px-0 pb-2 border-t border-border/20 pt-2">
           <ThemeToggle />
-        </div>
-        <div className="bg-primary/6 border border-primary/12 p-4 rounded-2xl">
-          <p className="text-xs font-bold text-primary mb-1">Growth Plan</p>
-          <p className="text-[11px] text-muted-foreground mb-3 leading-relaxed">Unlock advanced reports and custom retention filters.</p>
-          <button className="w-full py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary-dim transition-colors">
-            Upgrade
-          </button>
         </div>
         <form action="/api/logout" method="POST">
           <button type="submit" className="w-full py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-accent/60 rounded-xl transition-colors">

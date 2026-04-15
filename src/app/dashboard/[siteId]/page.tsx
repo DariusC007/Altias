@@ -22,15 +22,21 @@ function getDateFrom(range: string): string {
 
 function buildChartSkeleton(range: string): Map<string, { views: number; visitors: number }> {
   const map = new Map<string, { views: number; visitors: number }>()
-  const isYearly = range === '12m'
 
-  if (isYearly) {
+  if (range === '1d') {
+    for (let h = 0; h < 24; h++) {
+      map.set(`${h}:00`, { views: 0, visitors: 0 })
+    }
+    return map
+  }
+
+  if (range === '12m') {
     for (let i = 11; i >= 0; i--) {
       const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() - i)
       map.set(d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' }), { views: 0, visitors: 0 })
     }
   } else {
-    const days = range === '1d' ? 1 : range === '30d' ? 30 : 7
+    const days = range === '30d' ? 30 : 7
     for (let i = days - 1; i >= 0; i--) {
       const d = new Date(); d.setDate(d.getDate() - i)
       map.set(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), { views: 0, visitors: 0 })
@@ -66,7 +72,7 @@ export default async function SitePage({
     supabase.rpc('get_site_chart_data', {
       p_site_id: params.siteId,
       p_from: from,
-      p_bucket: isYearly ? 'month' : 'day',
+      p_bucket: range === '1d' ? 'hour' : isYearly ? 'month' : 'day',
     }),
     supabase.rpc('get_site_events', { p_site_id: params.siteId, p_from: from }),
     supabase.rpc('get_site_device_stats', { p_site_id: params.siteId, p_from: from }),
@@ -82,9 +88,11 @@ export default async function SitePage({
   const chartMap = buildChartSkeleton(range)
   ;((chartRaw as any[]) ?? []).forEach((row: any) => {
     const d = new Date(row.bucket)
-    const key = isYearly
-      ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
-      : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    const key = range === '1d'
+      ? `${d.getHours()}:00`
+      : isYearly
+        ? d.toLocaleDateString('en-US', { month: 'short', year: '2-digit' })
+        : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     if (chartMap.has(key)) chartMap.set(key, { views: row.views, visitors: row.visitors })
   })
 

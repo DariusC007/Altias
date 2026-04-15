@@ -253,7 +253,7 @@ function EventsView({ events }: { events: { total: number; breakdown: any[] } })
   )
 }
 
-export default function AnalyticsDashboard({ site, stats }: { site: any; stats: any }) {
+export default function AnalyticsDashboard({ site, stats, dashboardPath }: { site: any; stats: any; dashboardPath?: string }) {
   const [mounted, setMounted] = useState(false)
   const [activeTab, setActiveTab] = useState<'overview' | 'campaigns' | 'events'>('overview')
   const [secondsAgo, setSecondsAgo] = useState(0)
@@ -315,7 +315,7 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
             {RANGES.map(r => (
               <button
                 key={r.value}
-                onClick={() => router.push(`/dashboard/${site.id}?range=${r.value}`)}
+                onClick={() => router.push(`${dashboardPath ?? `/dashboard/${site.id}`}?range=${r.value}`)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                   currentRange === r.value
                     ? 'bg-card text-foreground shadow-sm border border-border/20'
@@ -327,7 +327,7 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
             ))}
           </div>
           <Link
-            href={`/dashboard/${site.id}/realtime`}
+            href={`${dashboardPath ?? `/dashboard/${site.id}`}/realtime`}
             className="inline-flex items-center gap-1.5 px-3 py-2 bg-card border border-border/30 rounded-xl text-xs font-bold hover:bg-accent transition-all"
           >
             <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
@@ -427,7 +427,7 @@ export default function AnalyticsDashboard({ site, stats }: { site: any; stats: 
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(0,0,0,0.05)" />
-                      <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fill: '#9CA3AF', fontSize: 11, fontFamily: 'var(--font-sans)' }} dy={8} />
+                      <XAxis dataKey="date" interval={currentRange === '1d' ? 3 : 'preserveStartEnd'} axisLine={false} tickLine={false} tick={{ fill: '#9CA3AF', fontSize: 11, fontFamily: 'var(--font-sans)' }} dy={8} />
                       <YAxis axisLine={false} tickLine={false} tick={{ fill: '#9CA3AF', fontSize: 11, fontFamily: 'var(--font-sans)' }} />
                       <Tooltip content={<ChartTooltip />} />
                       <Area type="monotone" dataKey="views" name="Pageviews" stroke="rgb(77, 68, 227)" strokeWidth={2.5} fillOpacity={1} fill="url(#gradPv)" dot={false} activeDot={{ r: 4, fill: 'rgb(77,68,227)', strokeWidth: 2, stroke: '#fff' }} />
