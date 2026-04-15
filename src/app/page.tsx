@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, BarChart2, Shield, Zap, Globe, Lock, Users, CheckCircle2, XCircle } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { StatsStrip } from '@/components/StatsStrip'
 
 export default function LandingPage() {
   return (
@@ -230,21 +231,7 @@ export default function LandingPage() {
           </div>
 
           {/* Stats strip */}
-          <div className="border-t relative z-10" style={{ borderColor: 'rgba(255,255,255,0.08)' }}>
-            <div className="max-w-7xl mx-auto px-6 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {[
-                { value: '3,200+', label: 'Sites tracked' },
-                { value: '1.8B',   label: 'Pageviews recorded' },
-                { value: '< 1 KB', label: 'Script footprint' },
-                { value: 'GDPR',   label: 'Compliant by design' },
-              ].map((stat) => (
-                <div key={stat.label}>
-                  <p className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{stat.value}</p>
-                  <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.3)' }}>{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
+          <StatsStrip />
         </section>
 
         {/* ── How it works — 3 horizontal numbered panels ── */}
