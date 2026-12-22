@@ -24,12 +24,16 @@ export async function POST(
     return NextResponse.json({ error: 'Not found' }, { status: 404 })
   }
 
-  const { enable } = await req.json()
+  const body = await req.json().catch(() => null)
+  if (typeof body?.enable !== 'boolean') {
+    return NextResponse.json({ error: 'enable must be a boolean' }, { status: 400 })
+  }
+
   const db = createServiceClient()
 
   const { data: updated, error } = await db
     .from('sites')
-    .update({ is_public: enable })
+    .update({ is_public: body.enable })
     .eq('id', params.siteId)
     .select('is_public, share_token')
     .single()

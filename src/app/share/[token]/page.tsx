@@ -46,7 +46,7 @@ export default async function SharePage({
   // Fetch site by share_token — service client bypasses RLS
   const { data: site } = await db
     .from('sites')
-    .select('*')
+    .select('id, name, domain')
     .eq('share_token', params.token)
     .eq('is_public', true)
     .single()

@@ -306,7 +306,7 @@ export default function LandingPage() {
                 <div>
                   <h3 className="text-2xl font-bold tracking-tight text-foreground mb-3">Cookie-free, always.</h3>
                   <p className="text-on-surface-variant leading-relaxed">
-                    Altias never writes a cookie. Visitors are identified by a daily-rotating one-way hash — precise enough for analytics, impossible to trace back to any individual. No consent banner. No cookie law to navigate.
+                    Altias never writes a cookie. Visitors are counted using one-way hashes that are unique to each site, and raw IP addresses are never stored. Precise enough for analytics, with nothing written to the visitor&apos;s device.
                   </p>
                 </div>
                 <div className="mt-auto flex items-baseline gap-2">
